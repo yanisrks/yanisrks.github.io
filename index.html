@@ -326,8 +326,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </a>
   <nav class="links" aria-label="Sections">
     <a href="#profil" data-i18n="nav.profile">Profil</a>
-    <a href="#voyage" data-i18n="nav.voy">Parcours</a>
-    <a href="#journal" data-i18n="nav.log">Expériences</a>
+    <a href="#voyage" data-i18n="nav.voy">Voyage</a>
+    <a href="#journal" data-i18n="nav.log">Livre de bord</a>
     <a href="#formation" data-i18n="nav.edu">Formation</a>
     <a href="#projets" data-i18n="nav.proj">Projets</a>
     <a href="#competences" data-i18n="nav.skills">Compétences</a>
@@ -358,11 +358,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>
           <span data-i18n="cta.contact">Me contacter</span></a>
       </div>
+      <div class="chartno"><span data-i18n="hero.chart">CARTE N° YS-2027 · ÉDITION FR</span><span>34°01′N 006°50′W</span></div>
       
     </div>
   </div>
   <aside class="card" aria-live="polite"></aside>
-  <div class="dock"><p class="dh" data-i18n="dest.h">Explorer les destinations</p><div class="chips" id="chips"></div></div>
+  <div class="dock"><p class="dh" data-i18n="dest.h">Choisissez ma prochaine escale</p><div class="chips" id="chips"></div></div>
   <div class="readout" aria-hidden="true"><span data-i18n="hero.pos">POSITION DU CURSEUR</span><br><b id="ll">34°01′N 006°50′W</b></div>
 </section>
 <div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
@@ -387,12 +388,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="voyage" id="voyage" aria-labelledby="h-voy">
-  <div class="wrap vhead"><h2 class="h2" id="h-voy" data-i18n="voy.h">Mon parcours</h2><p class="lead" data-i18n="voy.lead">Faites défiler : la carte suit chaque escale.</p></div>
+  <div class="wrap vhead"><h2 class="h2" id="h-voy" data-i18n="voy.h">Le voyage jusqu'ici</h2><p class="lead" data-i18n="voy.lead">Faites défiler : la carte suit chaque escale.</p></div>
   <div class="vgrid"><div class="steps" id="steps"></div><div class="vsticky"><canvas id="vmap" role="img" aria-label="Carte du parcours de Yanis"></canvas></div></div>
 </section>
 <section class="band alt" id="journal" aria-labelledby="h-log">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-log" data-i18n="log.h">Expériences</h2><span class="coord" data-i18n="log.c"></span></div>
+    <div class="head"><h2 class="h2" id="h-log" data-i18n="log.h">Livre de bord</h2><span class="coord" data-i18n="log.c">EXPÉRIENCES</span></div>
     <div class="logh" aria-hidden="true"><span data-i18n="log.c1">DATE</span><span data-i18n="log.c2">POSITION</span><span data-i18n="log.c3">ESCALE</span></div>
     <div class="log" id="log1"><div class="track"><div class="fill"></div></div></div>
     <h3 class="subhead" data-i18n="log.eng">Engagement</h3>
@@ -402,7 +403,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="formation" aria-labelledby="h-edu">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-edu" data-i18n="edu.h">Formation</h2><span class="coord" data-i18n="edu.c"></span></div>
+    <div class="head"><h2 class="h2" id="h-edu" data-i18n="edu.h">Ports d'attache</h2><span class="coord" data-i18n="edu.c">FORMATION</span></div>
     <div class="edu">
       <article>
         <h3>ESSEC Business School</h3>
@@ -450,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="competences" aria-labelledby="h-sk">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-sk" data-i18n="sk.h">Compétences</h2><span class="coord" data-i18n="sk.c"></span></div>
+    <div class="head"><h2 class="h2" id="h-sk" data-i18n="sk.h">Instruments de bord</h2><span class="coord" data-i18n="sk.c">COMPÉTENCES</span></div>
     <div class="skills">
       <div class="ai">
         <div>
@@ -497,7 +498,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="dest" id="contact" aria-labelledby="h-c">
   <div class="wrap">
     <div class="leg2" aria-hidden="true"><i class="a"></i><i class="b"></i><svg class="final" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 48 C160 48 300 12 560 30" fill="none" stroke="#ec4b93" stroke-width="1.6" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg></div>
-    <h2 class="h2" id="h-c"><span data-i18n="c.h1">Restons</span> <em data-i18n="c.h2">en contact.</em></h2>
+    <h2 class="h2" id="h-c"><span data-i18n="c.h1">Prochaine escale :</span> <em data-i18n="c.h2">votre équipe.</em></h2>
     <p class="lead" data-i18n="c.p">Stage de 3 mois, de mai à juillet 2027, en finance, conseil ou commerce international. Je suis prêt à partir partout dans le monde.</p>
     <div class="cgrid">
       <div><span class="k">EMAIL</span><span class="v">yanissarkis@gmail.com</span>
@@ -512,7 +513,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 </main>
 </main>
-<footer><div class="wrap"><span>© 2026 Yanis Adel Sarkis</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Yanis Adel Sarkis</span><span data-i18n="f.note">Carte non destinée à la navigation.</span></div></footer>
 <script>
 {
 const T={
@@ -562,8 +563,7 @@ const TOOLS=[[4,["IA générative|Generative AI"]],[3,["PowerPoint","Canva","Goo
 
 Object.assign(T.fr,{"nav.voy":"Voyage","dest.h":"Choisissez ma prochaine escale","dest.sub":"Stage de 3 mois · mai – juillet 2027","dest.pick":"Touchez une ville sur la carte ou dans la liste : un bateau part de Rabat.","dest.dist":"Distance depuis Rabat","dest.sail":"À la voile, 6 nœuds","dest.days":"jours","dest.time":"Heure locale","dest.cta":"Me proposer un stage ici","dest.world":"Partout ailleurs","dest.worldtxt":"Finance, conseil ou commerce international : je suis prêt à partir là où se trouve le bon stage.","dest.auto":"Visite automatique","marq":"Finance · Conseil · Commerce international · Mai – juillet 2027 · Partout dans le monde · ","voy.h":"Le voyage jusqu'ici","voy.lead":"Faites défiler : la carte suit chaque escale.","lc.py":"Python","lc.pyv":"Intermédiaire · DataCamp","prof.p2":"Issu d'une famille d'entrepreneurs, j'ai appris sur le terrain : sur l'eau comme moniteur de voile, dans les parcs à huîtres et les vignes de l'île de Ré, face au public pour une start-up, dans la classe d'un village marocain. En dehors des cours, je fais aussi de la création musicale. Je cherche un stage pour mettre ce que j'apprends en pratique et voir une entreprise de l'intérieur."});
 Object.assign(T.en,{"nav.voy":"Voyage","dest.h":"Pick my next port of call","dest.sub":"3-month internship · May – July 2027","dest.pick":"Tap a city on the map or in the list: a boat sets sail from Rabat.","dest.dist":"Distance from Rabat","dest.sail":"Under sail, 6 knots","dest.days":"days","dest.time":"Local time","dest.cta":"Offer me an internship here","dest.world":"Anywhere else","dest.worldtxt":"Finance, consulting or international trade: I am ready to go wherever the right internship is.","dest.auto":"Auto tour","marq":"Finance · Consulting · International trade · May – July 2027 · Anywhere in the world · ","voy.h":"The voyage so far","voy.lead":"Scroll: the map follows every port of call.","lc.py":"Python","lc.pyv":"Intermediate · DataCamp","prof.p2":"Coming from a family of entrepreneurs, I have learned in the field: on the water as a sailing instructor, on the oyster beds and in the vineyards of Île de Ré, in front of the public for a start-up, and in a village classroom in Morocco. Outside class, I also create music. I am looking for an internship to put what I learn into practice and see how a company works from the inside."});
-Object.assign(T.fr,{"prof.legend":"POINTS FORTS","ai.h":"L'IA au quotidien","nav.log":"Expériences","log.h":"Expériences","log.c":"","log.c2":"LIEU","log.c3":"POSTE","edu.h":"Formation","edu.c":"","sk.h":"Compétences","sk.c":"","voy.h":"Mon parcours","nav.voy":"Parcours","c.h1":"Restons","c.h2":"en contact.","dest.h":"Explorer les destinations","dest.world":"Partout dans le monde","dest.worldtxt":"Finance, conseil ou commerce international : je suis prêt à partir là où se trouve le bon stage."});
-Object.assign(T.en,{"prof.legend":"KEY STRENGTHS","ai.h":"AI in my daily work","nav.log":"Experience","log.h":"Experience","log.c":"","log.c2":"PLACE","log.c3":"ROLE","edu.h":"Education","edu.c":"","sk.h":"Skills","sk.c":"","voy.h":"My journey","nav.voy":"Journey","c.h1":"Let's","c.h2":"talk.","dest.h":"Explore destinations","dest.world":"Anywhere in the world","dest.worldtxt":"Finance, consulting or international trade: I am ready to go wherever the right internship is."});
+Object.assign(T.fr,{"prof.legend":"POINTS FORTS"});Object.assign(T.en,{"prof.legend":"KEY STRENGTHS"});
 ENG.push({date:{fr:"En parallèle",en:"Alongside"},pos:"",role:{fr:"Création musicale",en:"Music creation"},org:{fr:"Projet personnel",en:"Personal project"},pts:{fr:["Je compose et produis ma propre musique, de l'idée au morceau fini."],en:["I compose and produce my own music, from the first idea to the finished track."]}});
 TOOLS[2][1].push("Python");
 
@@ -591,7 +591,7 @@ const VOY=[
  {ll:[-9.73,29.7],span:10,d:{fr:"Été 2025",en:"Summer 2025"},h:{fr:"Tiznit, Maroc",en:"Tiznit, Morocco"},p:{fr:"Enseigner le français dans un village du sud marocain, un projet monté de ma propre initiative.",en:"Teaching French in a village in southern Morocco, a project I set up on my own initiative."}},
  {ll:[-6.84,34.02],span:7,d:{fr:"2025 – aujourd'hui",en:"2025 – present"},h:{fr:"Rabat, ESSEC",en:"Rabat, ESSEC"},p:{fr:"Le BBA de l'ESSEC sur le campus de Rabat : marketing, finance, stratégie, économie. Dont un projet pour Mixa (L'Oréal) sur le marché marocain.",en:"The ESSEC BBA on the Rabat campus: marketing, finance, strategy, economics. Including a project for Mixa (L'Oréal) in the Moroccan market."}},
  {ll:[-1.42,46.2],span:5,d:{fr:"Été 2026",en:"Summer 2026"},h:{fr:"Île de Ré",en:"Île de Ré"},p:{fr:"Moniteur de voile responsable de jusqu'à 5 catamarans, un stage dans une exploitation ostréicole et du travail dans les vignes.",en:"Sailing instructor in charge of up to 5 catamarans, an internship on an oyster farm and work in the vineyards."}},
- {ll:[-20,30],span:150,d:{fr:"Mai – juillet 2027",en:"May – July 2027"},h:{fr:"Et ensuite ?",en:"What's next?"},p:{fr:"Un stage de 3 mois en finance, conseil ou commerce international, partout dans le monde.",en:"A 3-month internship in finance, consulting or international trade, anywhere in the world."},last:1}
+ {ll:[-20,30],span:150,d:{fr:"Mai – juillet 2027",en:"May – July 2027"},h:{fr:"Prochaine escale : votre équipe",en:"Next port of call: your team"},p:{fr:"Un stage de 3 mois en finance, conseil ou commerce international, partout dans le monde.",en:"A 3-month internship in finance, consulting or international trade, anywhere in the world."},last:1}
 ];
 const LANES=[
  [[4,52],[2,51.2],[-1.5,50.1],[-5.6,48.7],[-9.6,44],[-9.9,38.6],[-8.6,36.4],[-5.6,35.95]],
