@@ -248,11 +248,77 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ===== v2: world map, boats, motion ===== */
+.hero{position:relative;height:max(700px,100svh);min-height:0;overflow:hidden;background:#071319}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,rgba(7,19,25,.85));pointer-events:none;z-index:1}
+.cart{position:absolute;z-index:2;left:max(4vw,24px);top:clamp(92px,13vh,132px);width:min(480px,38vw);max-width:none;margin:0;padding:0}
+.cartbox{padding:26px 28px 22px}
+.name{font-size:clamp(40px,4.6vw,62px)}
+.wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.wd>span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--ease) calc(.45s + var(--i)*.14s) forwards}
+@keyframes rise{to{transform:none}}
+.card{position:absolute;z-index:2;right:max(3vw,20px);top:clamp(92px,13vh,132px);width:330px;background:rgba(8,22,29,.9);border:1px solid #2d4c56;padding:24px 24px 22px;backdrop-filter:blur(6px);animation:enter 1.1s var(--ease) .6s both}
+.card .cn{font-family:var(--serif);font-size:42px;line-height:1;font-weight:400;animation:cardin .7s var(--ease) both}
+.card .cc{color:var(--buff);font:500 13px var(--sans);font-stretch:80%;letter-spacing:.06em;margin-top:8px}
+.card .ct{margin-top:14px;color:var(--ink);font-size:15.5px}
+.card .ch{margin-top:12px;color:var(--ink2);font-size:14.5px;font-style:italic}
+.card .btn{margin-top:18px;width:100%;justify-content:center}
+@keyframes cardin{from{opacity:0;transform:translateY(10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0;border-top:1px solid #22414b;padding-top:14px}
+.cs dt{font:600 11px/1.3 var(--sans);font-stretch:78%;letter-spacing:.06em;color:var(--buff)}
+.cs dd{margin:6px 0 0;font:600 17px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cs dd.sm{margin-top:2px;font-size:12.5px;font-weight:500;color:var(--ink2)}
+.dock{position:absolute;z-index:2;left:max(4vw,24px);right:max(3vw,20px);bottom:24px;display:flex;align-items:center;gap:18px}
+.dh{flex:none;font-family:var(--serif);font-size:22px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #33555f;border-radius:30px;background:rgba(8,22,29,.85);font:500 14.5px var(--sans);color:var(--ink);transition:transform .35s var(--ease),background .25s,border-color .25s,color .25s}
+.chip:hover{border-color:var(--mag2);transform:translateY(-2px)}
+.chip:active{transform:translateY(0) scale(.97)}
+.chip:focus-visible{outline:2px solid var(--mag2);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#16030c}
+.chip.w{border-style:dashed}
+.readout{bottom:84px;z-index:2}
+.marq{position:relative;overflow:hidden;background:#0b1e27;border-block:1px solid #173540;padding:20px 0}
+.mtrack{display:flex;width:max-content;animation:marq 60s linear infinite}
+.mtrack span{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.1;white-space:pre;color:var(--ink)}
+.mtrack span:nth-child(2){color:var(--mag2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.voyage{position:relative;background:var(--sea2);border-top:1px solid #142f38;padding-top:clamp(72px,9vw,120px)}
+.vhead{margin-bottom:10px}
+.vgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.steps{padding:0 40px 20vh max(5vw,18px)}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:470px;opacity:.28;transform:translateX(-10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.step.on{opacity:1;transform:none}
+.step .sh{font-family:var(--serif);font-size:clamp(34px,3.6vw,46px);line-height:1.05}
+.step .sd{margin-top:10px;font:600 13px var(--sans);font-stretch:78%;letter-spacing:.1em;color:var(--mag2)}
+.step p{margin-top:16px;font-size:18px;color:#d3dfdc;max-width:44ch}
+.step .btn{margin-top:22px;align-self:flex-start}
+.vsticky{position:sticky;top:0;height:100vh;border-left:1px solid #173540}
+#vmap{width:100%;height:100%;display:block}
+.h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
+.h2.rv.in{clip-path:inset(0 0 -10% 0);transform:none}
+@media(max-width:1100px){.readout{display:none}.card{width:300px}.cart{width:min(440px,44vw)}}
+@media(max-width:900px){
+  .hero{height:auto;display:flex;flex-direction:column}
+  .hero::after{display:none}
+  #world{position:relative;order:2;height:62svh;min-height:380px;inset:auto}
+  .cart{position:relative;order:1;left:auto;top:auto;width:auto;padding:118px 16px 16px}
+  .dock{position:relative;order:3;left:auto;right:auto;bottom:auto;padding:12px 16px 4px;flex-direction:column;align-items:stretch;gap:8px}
+  .dh{font-size:20px}
+  .card{position:relative;order:4;right:auto;top:auto;width:auto;margin:12px 16px 28px}
+  .vgrid{grid-template-columns:minmax(0,1fr)}
+  .vsticky{order:-1;top:104px;height:44svh;border-left:0;border-block:1px solid #173540;z-index:1}
+  .steps{padding:0 16px 10vh}
+  .step{min-height:62vh;transform:none;opacity:.45}
+  .step>*{background:var(--sea2)}
+}
+@media(prefers-reduced-motion:reduce){.wd>span{transform:none}.mtrack{animation:none}.h2.rv{clip-path:none;transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#profil" data-i18n="skip">Aller au contenu</a>
-
 <header class="nav" id="nav">
   <a class="mono" href="#top" aria-label="Yanis Adel Sarkis">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#ec4b93" stroke-width="1.5"/><path d="M16 3v26M3 16h26" stroke="#3b5e69" stroke-width="1"/><path d="M16 5l3.2 11L16 27l-3.2-11z" fill="#e4ece8"/><path d="M16 5l3.2 11h-6.4z" fill="#ec4b93"/></svg>
@@ -260,6 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </a>
   <nav class="links" aria-label="Sections">
     <a href="#profil" data-i18n="nav.profile">Profil</a>
+    <a href="#voyage" data-i18n="nav.voy">Voyage</a>
     <a href="#journal" data-i18n="nav.log">Livre de bord</a>
     <a href="#formation" data-i18n="nav.edu">Formation</a>
     <a href="#projets" data-i18n="nav.proj">Projets</a>
@@ -271,10 +338,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
 </header>
-
 <main id="top">
 <section class="hero" aria-labelledby="name">
-  <svg id="chart" role="img" aria-label="Carte marine du golfe de Gascogne au sud du Maroc, avec le parcours de Yanis : région parisienne, île de Ré, Rabat, Tiznit."></svg>
+  <canvas id="world" role="img" aria-label="Carte du monde interactive"></canvas>
   <div class="cart">
     <div class="cartbox">
       <h1 class="name" id="name">Yanis Adel <em>SARKIS</em></h1>
@@ -295,9 +361,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="chartno"><span data-i18n="hero.chart">CARTE N° YS-2027 · ÉDITION FR</span><span>34°01′N 006°50′W</span></div>
     </div>
   </div>
-  <div class="readout" id="readout" aria-hidden="true"><span data-i18n="hero.pos">POSITION DU CURSEUR</span><br><b id="ll">34°01′N 006°50′W</b></div>
+  <aside class="card" aria-live="polite"></aside>
+  <div class="dock"><p class="dh" data-i18n="dest.h">Choisissez ma prochaine escale</p><div class="chips" id="chips"></div></div>
+  <div class="readout" aria-hidden="true"><span data-i18n="hero.pos">POSITION DU CURSEUR</span><br><b id="ll">34°01′N 006°50′W</b></div>
 </section>
-
+<div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
 <section class="band" id="profil" aria-labelledby="h-prof">
   <div class="wrap">
     <div class="head"><h2 class="h2" id="h-prof" data-i18n="prof.h">Profil</h2><span class="coord">34°01′N 006°50′W · RABAT</span></div>
@@ -318,6 +386,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </section>
 
+<section class="voyage" id="voyage" aria-labelledby="h-voy">
+  <div class="wrap vhead"><h2 class="h2" id="h-voy" data-i18n="voy.h">Le voyage jusqu'ici</h2><p class="lead" data-i18n="voy.lead">Faites défiler : la carte suit chaque escale.</p></div>
+  <div class="vgrid"><div class="steps" id="steps"></div><div class="vsticky"><canvas id="vmap" role="img" aria-label="Carte du parcours de Yanis"></canvas></div></div>
+</section>
 <section class="band alt" id="journal" aria-labelledby="h-log">
   <div class="wrap">
     <div class="head"><h2 class="h2" id="h-log" data-i18n="log.h">Livre de bord</h2><span class="coord" data-i18n="log.c">EXPÉRIENCES · 2020 – 2026</span></div>
@@ -414,6 +486,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <div><span data-i18n="lc.cqp">Moniteur de voile FFVoile</span><span>CQP · 2025</span></div>
             <div><span data-i18n="lc.boat">Permis bateau</span><span></span></div>
             <div><span data-i18n="lc.psc">Premiers secours</span><span>PSC1</span></div>
+            <div><span data-i18n="lc.py">Python</span><span data-i18n="lc.pyv">Intermédiaire · DataCamp</span></div>
           </div>
         </div>
       </div>
@@ -438,8 +511,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </section>
 </main>
+</main>
 <footer><div class="wrap"><span>© 2026 Yanis Adel Sarkis</span><span data-i18n="f.note">Carte non destinée à la navigation.</span></div></footer>
-
 <script>
 {
 const T={
@@ -486,155 +559,269 @@ const ENG=[
 ];
 const TOOLS=[[4,["IA générative|Generative AI"]],[3,["PowerPoint","Canva","Google Workspace","FL Studio"]],[2,["Excel"]],[1,["Blender"]]];
 
+
+Object.assign(T.fr,{"nav.voy":"Voyage","dest.h":"Choisissez ma prochaine escale","dest.sub":"Stage de 3 mois · mai – juillet 2027","dest.pick":"Touchez une ville sur la carte ou dans la liste : un bateau part de Rabat.","dest.dist":"Distance depuis Rabat","dest.sail":"À la voile, 6 nœuds","dest.days":"jours","dest.time":"Heure locale","dest.cta":"Me proposer un stage ici","dest.world":"Partout ailleurs","dest.worldtxt":"Finance, conseil ou commerce international : je suis prêt à partir là où se trouve le bon stage.","dest.auto":"Visite automatique","marq":"Finance · Conseil · Commerce international · Mai – juillet 2027 · Partout dans le monde · ","voy.h":"Le voyage jusqu'ici","voy.lead":"Faites défiler : la carte suit chaque escale.","lc.py":"Python","lc.pyv":"Intermédiaire · DataCamp","prof.p2":"Issu d'une famille d'entrepreneurs, j'ai appris sur le terrain : sur l'eau comme moniteur de voile, dans les parcs à huîtres et les vignes de l'île de Ré, face au public pour une start-up, dans la classe d'un village marocain. En dehors des cours, je fais aussi de la création musicale. Je cherche un stage pour mettre ce que j'apprends en pratique et voir une entreprise de l'intérieur."});
+Object.assign(T.en,{"nav.voy":"Voyage","dest.h":"Pick my next port of call","dest.sub":"3-month internship · May – July 2027","dest.pick":"Tap a city on the map or in the list: a boat sets sail from Rabat.","dest.dist":"Distance from Rabat","dest.sail":"Under sail, 6 knots","dest.days":"days","dest.time":"Local time","dest.cta":"Offer me an internship here","dest.world":"Anywhere else","dest.worldtxt":"Finance, consulting or international trade: I am ready to go wherever the right internship is.","dest.auto":"Auto tour","marq":"Finance · Consulting · International trade · May – July 2027 · Anywhere in the world · ","voy.h":"The voyage so far","voy.lead":"Scroll: the map follows every port of call.","lc.py":"Python","lc.pyv":"Intermediate · DataCamp","prof.p2":"Coming from a family of entrepreneurs, I have learned in the field: on the water as a sailing instructor, on the oyster beds and in the vineyards of Île de Ré, in front of the public for a start-up, and in a village classroom in Morocco. Outside class, I also create music. I am looking for an internship to put what I learn into practice and see how a company works from the inside."});
+ENG.push({date:{fr:"En parallèle",en:"Alongside"},pos:"",role:{fr:"Création musicale",en:"Music creation"},org:{fr:"Projet personnel",en:"Personal project"},pts:{fr:["Je compose et produis ma propre musique, de l'idée au morceau fini."],en:["I compose and produce my own music, from the first idea to the finished track."]}});
+TOOLS[2][1].push("Python");
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const pick=(v,l)=>typeof v==="object"?v[l]:v;
 let lang="fr";
-try{const s=localStorage.getItem("ys-lang");if(s==="fr"||s==="en")lang=s;else lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}
+try{const s=localStorage.getItem("ys-lang");lang=(s==="fr"||s==="en")?s:((navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const renderLog=(el,rows)=>{
-  const track=el.querySelector(".track").outerHTML;
-  el.innerHTML=track+rows.map(r=>`<article class="entry"${r.id?` id="${r.id}"`:""}><div class="e-date">${esc(pick(r.date,lang))}</div><div class="e-pos">${esc(pick(r.pos,lang)||"—")}</div><div><h3 class="e-role">${esc(pick(r.role,lang))}</h3><div class="e-org">${esc(pick(r.org,lang))}</div><ul class="e-pts">${r.pts[lang].map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></article>`).join("");
-};
-const renderTools=()=>{
-  document.getElementById("tools").innerHTML=TOOLS.map(([v,ns])=>`<div><span>${ns.map(n=>esc(n.includes("|")?n.split("|")[lang==="fr"?0:1]:n)).join(", ")}</span><span>${esc(T[lang].lv[v-1])}</span></div>`).join("");
-};
+/* ---------- data ---------- */
+const RABAT=[-6.84,34.02];
+const DEST=[
+ {id:"paris",ll:[2.35,48.86],tz:"Europe/Paris",n:{fr:"Paris",en:"Paris"},c:{fr:"France",en:"France"},t:{fr:"Finance, conseil, luxe",en:"Finance, consulting, luxury"}},
+ {id:"london",ll:[-0.13,51.51],tz:"Europe/London",n:{fr:"Londres",en:"London"},c:{fr:"Royaume-Uni",en:"United Kingdom"},t:{fr:"Finance, conseil, commerce",en:"Finance, consulting, trade"}},
+ {id:"geneva",ll:[6.14,46.2],tz:"Europe/Zurich",n:{fr:"Genève",en:"Geneva"},c:{fr:"Suisse",en:"Switzerland"},t:{fr:"Négoce de matières premières, banque privée",en:"Commodity trading, private banking"}},
+ {id:"casa",ll:[-7.59,33.57],tz:"Africa/Casablanca",n:{fr:"Casablanca",en:"Casablanca"},c:{fr:"Maroc",en:"Morocco"},t:{fr:"Finance, conseil, industrie",en:"Finance, consulting, industry"}},
+ {id:"nyc",ll:[-74.01,40.71],tz:"America/New_York",n:{fr:"New York",en:"New York"},c:{fr:"États-Unis",en:"United States"},t:{fr:"Finance, conseil",en:"Finance, consulting"}},
+ {id:"toronto",ll:[-79.38,43.65],tz:"America/Toronto",n:{fr:"Toronto",en:"Toronto"},c:{fr:"Canada",en:"Canada"},t:{fr:"Finance, banque",en:"Finance, banking"}},
+ {id:"dubai",ll:[55.27,25.2],tz:"Asia/Dubai",n:{fr:"Dubaï",en:"Dubai"},c:{fr:"Émirats arabes unis",en:"United Arab Emirates"},t:{fr:"Commerce international, finance",en:"International trade, finance"}},
+ {id:"sg",ll:[103.85,1.29],tz:"Asia/Singapore",n:{fr:"Singapour",en:"Singapore"},c:{fr:"Singapour",en:"Singapore"},t:{fr:"Commerce maritime, finance",en:"Maritime trade, finance"}}
+];
+const VOY=[
+ {ll:[2.25,48.92],span:9,d:{fr:"Le point de départ",en:"Where it starts"},h:{fr:"Région parisienne",en:"Paris region"},p:{fr:"Dix ans de scoutisme aux EEDF, de sizenier à chef d'équipage. Puis des événements en ville pour défendre MicroStop face au public.",en:"Ten years of scouting with the EEDF, from sixer to crew leader. Then city events pitching MicroStop to the public."}},
+ {ll:[24.1,56.95],span:26,d:{fr:"Camp international",en:"International camp"},h:{fr:"Lettonie",en:"Latvia"},p:{fr:"Vivre et échanger en anglais avec des jeunes venus de nombreux pays.",en:"Living and working in English with young people from many countries."}},
+ {ll:[-9.73,29.7],span:10,d:{fr:"Été 2025",en:"Summer 2025"},h:{fr:"Tiznit, Maroc",en:"Tiznit, Morocco"},p:{fr:"Enseigner le français dans un village du sud marocain, un projet monté de ma propre initiative.",en:"Teaching French in a village in southern Morocco, a project I set up on my own initiative."}},
+ {ll:[-6.84,34.02],span:7,d:{fr:"2025 – aujourd'hui",en:"2025 – present"},h:{fr:"Rabat, ESSEC",en:"Rabat, ESSEC"},p:{fr:"Le BBA de l'ESSEC sur le campus de Rabat : marketing, finance, stratégie, économie. Dont un projet pour Mixa (L'Oréal) sur le marché marocain.",en:"The ESSEC BBA on the Rabat campus: marketing, finance, strategy, economics. Including a project for Mixa (L'Oréal) in the Moroccan market."}},
+ {ll:[-1.42,46.2],span:5,d:{fr:"Été 2026",en:"Summer 2026"},h:{fr:"Île de Ré",en:"Île de Ré"},p:{fr:"Moniteur de voile responsable de jusqu'à 5 catamarans, un stage dans une exploitation ostréicole et du travail dans les vignes.",en:"Sailing instructor in charge of up to 5 catamarans, an internship on an oyster farm and work in the vineyards."}},
+ {ll:[-20,30],span:150,d:{fr:"Mai – juillet 2027",en:"May – July 2027"},h:{fr:"Prochaine escale : votre équipe",en:"Next port of call: your team"},p:{fr:"Un stage de 3 mois en finance, conseil ou commerce international, partout dans le monde.",en:"A 3-month internship in finance, consulting or international trade, anywhere in the world."},last:1}
+];
+const LANES=[
+ [[4,52],[2,51.2],[-1.5,50.1],[-5.6,48.7],[-9.6,44],[-9.9,38.6],[-8.6,36.4],[-5.6,35.95]],
+ [[-5.6,35.95],[2,37.3],[11,37.6],[20,34.6],[29,32.2],[32.4,31.3]],
+ [[32.55,29.9],[34.6,26.8],[38.5,20.5],[43.4,12.6],[51,12.3],[61,14.5],[72.5,10.5],[80.3,5.7],[88,5.6],[95.5,5.9],[98.8,3.8],[103.8,1.25]],
+ [[103.8,1.25],[107.5,5.5],[111.5,12.5],[114.2,21.9],[119.5,24.9],[122.6,30.7],[129,33.5]],
+ [[-5.6,48.7],[-25,47.5],[-45,44.5],[-62,42.3],[-70,40.6],[-73.9,40.4]],
+ [[-6.9,34.1],[-12.5,29.8],[-17.5,23.5],[-24,12],[-31,0],[-37,-10],[-43,-23.2]],
+ [[-73.9,40.4],[-72,34],[-74.5,25.5],[-77.5,20.6],[-79.6,9.4]],
+ [[-79.6,8.8],[-90,10.5],[-105,18.5],[-118.3,33.6]],
+ [[-118.3,33.6],[-140,35.5],[-160,38],[-180,40],[160,38.5],[142,35.5],[129,33.5]],
+ [[-17.5,14.5],[-12,-2],[2,-20],[15,-33],[18.4,-34.6],[26,-35],[35,-28],[41.5,-15],[47,-2],[53,10],[56.5,24.5]],
+ [[-6.9,34.1],[-9.8,38.6],[-9.6,43.8],[-4.5,46.5],[-1.6,46.1]]
+];
+const FALLBACK=[[[1.4,53],[1.4,51.2],[1.6,50.1],[0.1,49.6],[-1.3,49.7],[-1.9,48.7],[-4.8,48.4],[-4.2,47.8],[-2.2,47.25],[-1.2,46.17],[-1.25,44.4],[-1.8,43.38],[-5.8,43.6],[-8.4,43.38],[-9.3,42.92],[-8.8,41],[-9.5,38.75],[-8.95,37],[-6.2,36.35],[-5.6,36],[-2,36.8],[-0.5,38.3],[0.9,41],[3.2,41.95],[3,43.2],[6.2,43.1],[10,44],[12.5,44.5],[15.5,41.2],[18.5,40.1],[13,45.7],[19,42],[24,38],[26,40.5],[29,41],[36,41.2],[41.5,41.5],[40,47],[30,60],[25,65],[20,70],[28,71],[40,67],[60,69],[80,73],[100,77],[140,72],[180,69],[180,53],[160,60],[143,53],[140,45],[130,42],[126,37.5],[121,40],[122,30],[120,24],[110,21],[106,10],[100,13.5],[98,8],[103.5,1.4],[100,7],[98,16],[92,22],[88,21.6],[80,15],[77.5,8],[73,16],[67,25],[57,25.5],[56,26.5],[51,24.5],[48.5,29.5],[50,26],[56,23],[59.5,22.5],[52,16],[43.5,12.7],[39,21],[34.5,28],[32.5,30],[34.5,31.5],[36,34.5],[36,36.8],[30,36.2],[27,37],[26.3,39.5],[22.5,40.6],[24,38],[22,37],[21,38.5],[19.5,41.8],[15.8,43.5],[13.7,45.6],[12.3,45.2],[13.5,43.6],[16.5,41.2],[16,38],[12.4,37.9],[15.5,38.3],[14.5,40.6],[12.4,41.8],[10.5,42.9],[8.8,44.4],[7.5,43.78],[10,53]],
+ [[-5.92,35.79],[-2,35.1],[3.5,36.8],[10.3,37.3],[11,35],[10,33.5],[15,32.3],[20,30.8],[20.1,32.5],[25,31.7],[32.3,31.3],[34.5,28],[33.5,27.5],[35.5,23.5],[38.5,18],[43.3,12.5],[51.2,11.8],[48,4],[40,-3],[39.5,-11],[40.5,-15.5],[35,-24.5],[32.5,-28.7],[27,-33.9],[18.5,-34.5],[17,-29],[15,-26],[12,-18],[13.5,-11],[12,-5],[9.5,1],[9,4],[4.5,6.3],[-2,4.8],[-7.5,4.4],[-13,8],[-16.8,13.5],[-17.5,14.7],[-16.5,19.6],[-17.1,21],[-15.8,23.8],[-14.4,26.2],[-13.2,27.65],[-11.1,28.6],[-9.85,29.85],[-9.85,31.3],[-9.25,32.5],[-8.5,33.27],[-6.83,34.04],[-6.05,35.5]],
+ [[-5.7,50.05],[-3.5,50.22],[-1.8,50.72],[1,51],[1.6,52.7],[0.3,53.5],[-0.5,54.5],[-1.6,55.6],[-2.1,57.7],[-3.9,58.6],[-5,58.6],[-6.2,56.7],[-5.4,55.5],[-4.9,54.8],[-3.2,54.1],[-3,53.3],[-4.5,52.8],[-5.2,51.7],[-3.2,51.4],[-4.6,51.2],[-5.7,50.05]],
+ [[-10.5,51.5],[-6,52],[-6,54],[-7.5,55.3],[-10,54.2],[-10.5,51.5]],
+ [[-124.5,48.5],[-123,38],[-117.2,32.6],[-110,23],[-105.7,20.5],[-97.5,16],[-92,14.5],[-86,12],[-83.5,8.5],[-79.6,9.3],[-77.5,8],[-71,12],[-63,10.5],[-52,5],[-50,0],[-44,-2.5],[-35,-5],[-39,-15],[-41,-22],[-48.5,-27.5],[-53,-34],[-58,-38.5],[-65,-42],[-65.5,-47],[-69.5,-51.5],[-68.5,-55],[-74,-50],[-73.5,-42],[-71.5,-30],[-70.3,-18.5],[-76.3,-14],[-81,-5],[-80,0],[-78,4],[-77.8,7.2],[-81,8.2],[-85.7,10],[-87.5,13],[-91.5,14],[-94.5,16.2],[-96.5,15.7],[-105,19.5],[-106.5,23.2],[-109.4,23.2],[-112.3,28.8],[-114.7,31.7],[-112.5,26],[-110,23],[-109.5,24],[-112,28.8],[-114.8,31.7],[-117.1,32.5],[-120.6,34.6],[-122.4,37.7],[-124.2,41],[-124.7,46],[-123.8,48.6],[-127,50.5],[-131,54.5],[-138,59],[-146,60.5],[-152,58.5],[-158,56],[-165,54.5],[-157,58.6],[-164,60.6],[-166,63.5],[-162,66],[-166.5,68.3],[-156.5,71.3],[-141,69.7],[-128,70],[-115,68.5],[-95,72],[-85,69.8],[-81,67.5],[-87,64],[-94,61],[-93,58.5],[-87,55.8],[-82,52.8],[-79,51.5],[-77,55.5],[-78,62.3],[-70,61],[-65,60],[-61.5,56],[-56,52.2],[-60,48.5],[-66,49],[-70.5,47],[-64.5,47],[-61,45.2],[-66,44.5],[-70,43.7],[-70.6,41.7],[-73.8,40.6],[-75.5,38.5],[-76,36],[-78.5,33.8],[-81,31.6],[-80.1,26.5],[-80.5,25.2],[-81.8,26.5],[-82.8,28],[-84,30],[-89,30.3],[-94,29.6],[-97.4,27.5],[-97.6,22],[-96,19],[-94.5,18.2],[-91,18.8],[-90.4,21],[-87,21.5],[-88,17],[-88.5,15.8],[-84,15.8],[-83.5,12],[-81.5,8.8],[-79.6,9.3]],
+ [[113,-22],[114,-26],[115,-34],[118,-35],[124,-33.8],[131,-31.5],[137.5,-34.8],[140,-38],[146,-39],[150,-37.5],[153.5,-28],[153,-25],[146,-19],[145,-14.5],[142.5,-10.7],[141.5,-13],[141,-17],[136,-12],[132,-11.5],[129,-15],[126,-14],[122,-17.5],[120.5,-19.8],[113,-22]],
+ [[-45,60],[-43,60],[-35,66],[-22,70.5],[-20,75],[-19,80],[-35,83],[-60,82],[-73,78],[-66,76],[-58,75.5],[-55,70],[-51,64],[-45,60]],
+ [[129.5,31.5],[131,33.8],[135,33.6],[139.8,35],[141,38],[141.5,41],[140,40],[139.5,37],[136,35.6],[132.5,35.4],[129.5,31.5]],
+ [[44,-25],[47,-25],[50.5,-15.5],[49.5,-12],[44,-16],[44,-25]],
+ [[95,5.5],[98,3.5],[104,-1.5],[106,-5.9],[102,-4],[96,3],[95,5.5]],
+ [[105,-6.5],[115,-8.5],[114,-7],[106,-5.9],[105,-6.5]],
+ [[109,1.5],[117,7],[119,5],[116,-3.5],[110,-3],[109,1.5]],
+ [[131,-1.5],[141,-2.6],[150,-6],[147,-10],[141,-9],[137,-5],[131,-1.5]],
+ [[167,-46],[172.5,-40.5],[174.5,-36.5],[178,-37.5],[175,-41.5],[171,-44],[167,-46]],
+ [[-24,64],[-13.5,65],[-15,66.5],[-22,66.4],[-24,64]],
+ [[4.8,58],[10,59],[11,59],[13,55.5],[14.5,56],[16.5,56.5],[18.5,59.5],[17,62],[21,64.8],[25,65.5],[25,60.3],[30,60],[30,70],[20,70],[12,67],[7,63],[4.8,58]],
+ [[8,53.5],[8.7,56.5],[10.5,57.6],[10.5,56],[11.5,54.2],[14,54],[18,54.8],[21,55.5],[21,57],[24.5,57.5],[23.5,59.2],[28,59.5],[30,60],[25,60.3],[24,58],[22,57.5],[21,56],[19.5,54.5],[14,54],[10.5,54.3],[8,53.5]]
+];
 
-/* ---------- chart ---------- */
-const svg=document.getElementById("chart");
-const NS="http://www.w3.org/2000/svg";
-const R=Math.PI/180,merc=l=>Math.log(Math.tan(Math.PI/4+l*R/2)),imerc=m=>(2*Math.atan(Math.exp(m))-Math.PI/2)/R;
-const EUR=[[1.4,53],[1.4,51.2],[1.6,50.9],[1.6,50.1],[0.1,49.6],[-0.2,49.3],[-1.2,49.35],[-1.3,49.7],[-1.9,49.7],[-1.6,48.8],[-2.3,48.6],[-3,48.8],[-4.1,48.7],[-4.8,48.4],[-4.3,48.1],[-4.6,47.95],[-4.2,47.8],[-3.3,47.65],[-2.8,47.5],[-2.2,47.25],[-2.1,46.85],[-1.8,46.5],[-1.2,46.17],[-1.2,45.85],[-1.0,45.55],[-1.25,45.15],[-1.25,44.4],[-1.45,43.6],[-1.8,43.38],[-2.9,43.4],[-3.8,43.47],[-5.8,43.6],[-7.7,43.76],[-8.4,43.38],[-9.3,42.92],[-8.9,42.1],[-8.8,41.0],[-9.0,39.9],[-9.45,39.4],[-9.5,38.75],[-8.95,38.45],[-8.8,37.95],[-8.95,37.0],[-7.9,37.0],[-7.4,37.18],[-6.4,36.8],[-6.2,36.35],[-5.6,36.0],[-5.35,36.15],[-4.4,36.72],[-3.0,36.75],[-2.0,36.8],[-1.6,37.4],[-0.7,37.6],[-0.5,38.3],[0.2,38.8],[-0.3,39.5],[0.0,40.0],[0.9,41.0],[2.2,41.4],[3.2,41.95],[3.1,42.6],[3.0,43.2],[4.0,43.55],[5.0,43.35],[6.2,43.1],[7.5,43.78],[8.8,44.4],[10,44.0],[10,53]];
-const AFR=[[-5.92,35.79],[-5.3,35.9],[-4.4,35.2],[-2.9,35.3],[-2.0,35.1],[-1.0,35.7],[0.5,36.1],[2.0,36.6],[3.5,36.8],[6.0,37.0],[10,37.2],[10,20],[-17.2,20],[-16.9,21.6],[-16.4,22.8],[-15.8,23.8],[-14.9,24.9],[-14.4,26.2],[-13.2,27.65],[-12.1,28.1],[-11.1,28.6],[-10.2,29.35],[-9.85,29.85],[-9.62,30.4],[-9.85,31.3],[-9.25,32.5],[-8.5,33.27],[-7.6,33.62],[-6.83,34.04],[-6.4,34.85],[-6.05,35.5]];
-const UK=[[-5.72,50.05],[-5.05,50.0],[-4.2,50.35],[-3.5,50.22],[-2.9,50.7],[-1.8,50.72],[-0.8,50.76],[0.3,50.75],[1.0,51.0],[1.45,51.35],[1.5,53],[-6,53]];
-const ISL=[[[-1.56,46.25],[-1.42,46.23],[-1.3,46.18],[-1.27,46.15],[-1.36,46.16],[-1.5,46.19]],[[-1.42,46.06],[-1.27,45.92],[-1.2,45.82],[-1.27,45.88],[-1.38,46.0]],[[-17.05,32.8],[-16.7,32.75],[-16.9,32.65]],[[-16.9,28.6],[-16.2,28.5],[-16.5,28.05],[-16.9,28.3]],[[-15.8,28.15],[-15.4,28.15],[-15.6,27.75]],[[-14.5,28.75],[-13.85,28.7],[-14.3,28.05]],[[-13.9,29.2],[-13.45,29.2],[-13.8,28.85]],[[-25.85,37.85],[-25.15,37.85],[-25.5,37.7]],[[-27.35,38.75],[-27.0,38.7],[-27.2,38.65]],[[-28.55,38.55],[-28.05,38.45],[-28.4,38.4]],[[2.35,39.95],[3.45,39.8],[3.0,39.35],[2.4,39.55]]];
-const ROUTE=[[2.15,48.93],[1.2,48.2],[0.2,47.4],[-0.9,46.7],[-1.42,46.2],[-2.6,45.85],[-5.6,45.2],[-9.3,44.2],[-10.1,42.6],[-10.0,40.2],[-9.8,38.2],[-9.3,36.8],[-8.2,35.6],[-7.2,34.5],[-6.84,34.02],[-7.9,33.45],[-9.55,32.45],[-10.15,31.2],[-9.95,30.25],[-9.73,29.7]];
-const WPS=[{k:"paris",ll:[2.15,48.93],to:"#log-paris",dx:-12,anchor:"end",dy:-14},{k:"re",ll:[-1.42,46.2],to:"#log-re",dx:-14,anchor:"end",dy:-12},{k:"rabat",ll:[-6.84,34.02],to:"#formation",dx:14,anchor:"start",dy:4,now:1},{k:"tiz",ll:[-9.73,29.7],to:"#log-tiz",dx:-14,anchor:"end",dy:20}];
-let P=null,first=true;
+/* ---------- geo ---------- */
+const RD=Math.PI/180,U=4096;
+const mx=lon=>(lon+180)/360;
+const my=lat=>{const s=Math.sin(Math.max(-85,Math.min(85,lat))*RD);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
+const ilon=x=>x*360-180;
+const ilat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))/RD;
+const vec=([lo,la])=>[Math.cos(la*RD)*Math.cos(lo*RD),Math.cos(la*RD)*Math.sin(lo*RD),Math.sin(la*RD)];
+const km=(a,b)=>{const p=vec(a),q=vec(b);return 6371*Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]))};
+function gc(a,b,n){const p=vec(a),q=vec(b),d=Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]));const out=[];for(let i=0;i<=n;i++){const t=i/n;let v;if(d<1e-6)v=p;else{const s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d);v=[s1*p[0]+s2*q[0],s1*p[1]+s2*q[1],s1*p[2]+s2*q[2]]}out.push([Math.atan2(v[1],v[0])/RD,Math.asin(Math.max(-1,Math.min(1,v[2])))/RD])}return out}
+/* polyline in unit coords, unwrapped x, with cumulative length */
+function track(lls,dense){let pts=[];for(let i=0;i<lls.length-1;i++){const seg=gc(lls[i],lls[i+1],dense?Math.max(2,Math.ceil(km(lls[i],lls[i+1])/120)):1);pts=pts.concat(i?seg.slice(1):seg)}
+ const u=[];let px=null;for(const [lo,la] of pts){let x=mx(lo);if(px!=null){while(x-px>.5)x-=1;while(px-x>.5)x+=1}u.push([x,my(la)]);px=x}
+ const L=[0];for(let i=1;i<u.length;i++)L.push(L[i-1]+Math.hypot(u[i][0]-u[i-1][0],u[i][1]-u[i-1][1]));
+ return {u,L,len:L[L.length-1]}}
+function at(tr,s){s=Math.max(0,Math.min(tr.len,s));let lo=0,hi=tr.L.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(tr.L[m]<s)lo=m;else hi=m}const a=tr.u[lo],b=tr.u[hi],f=(s-tr.L[lo])/((tr.L[hi]-tr.L[lo])||1);return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}
 
-const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const path=pts=>pts.map((p,i)=>(i?"L":"M")+P.x(p[0]).toFixed(1)+" "+P.y(p[1]).toFixed(1)).join("")+"Z";
-const smooth=pts=>{const q=pts.map(p=>[P.x(p[0]),P.y(p[1])]);let d=`M${q[0][0]} ${q[0][1]}`;for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6},${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6},${c[0]} ${c[1]}`}return d};
+let LAND=null,LANDOK=false;
+function buildLand(rings){const p=new Path2D();for(const r of rings){let px=null,first=true;for(const [lo,la] of r){let x=mx(lo);if(px!=null){while(x-px>.5)x-=1;while(px-x>.5)x+=1}const y=my(la);if(first){p.moveTo(x*U,y*U);first=false}else p.lineTo(x*U,y*U);px=x}p.closePath()}return p}
+function decode(t){const [sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate;
+ const arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return [x*sx+tx,y*sy+ty]})});
+ const arc=i=>i<0?arcs[~i].slice().reverse():arcs[i];
+ const ring=idx=>{let o=[];idx.forEach((i,k)=>{const a=arc(i);o=o.concat(k?a.slice(1):a)});return o};
+ const rings=[],g0=t.objects.land,gs=g0.type==="GeometryCollection"?g0.geometries:[g0];
+ gs.forEach(g=>{if(g.type==="Polygon")g.arcs.forEach(r=>rings.push(ring(r)));else if(g.type==="MultiPolygon")g.arcs.forEach(pl=>pl.forEach(r=>rings.push(ring(r))))});
+ return rings}
+async function loadLand(){
+ LAND=buildLand(FALLBACK);maps.forEach(m=>m.landChanged());
+ for(const url of ["https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json","https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json"]){
+  try{const r=await fetch(url);if(!r.ok)throw 0;const t=await r.json();LAND=buildLand(decode(t));LANDOK=true;maps.forEach(m=>m.landChanged());return}catch(e){}
+ }
+}
+const probe=document.createElement("canvas").getContext("2d");
+const onLand=(x,y)=>LAND?probe.isPointInPath(LAND,(x-Math.floor(x))*U,y*U,"evenodd")||probe.isPointInPath(LAND,(x-Math.floor(x)+1)*U,y*U,"evenodd"):false;
 
-function draw(){
-  const W=svg.clientWidth,H=svg.clientHeight;if(W<80||H<80)return;
-  const M=T[lang].map,wide=W>=900;
-  let k,lon0,m0;
-  if(wide){const top=51.6,bot=27.7;k=H/(merc(top)-merc(bot));m0=merc(top);lon0=7-W/(k*R);}
-  else{const a=-12.4,b=4.6,top=50.2,bot=28.8;k=Math.min(W/((b-a)*R),H/(merc(top)-merc(bot)));lon0=a-((W/(k*R))-(b-a))/2;m0=merc(top)+((H/k)-(merc(top)-merc(bot)))/2;}
-  P={k,lon0,m0,x:lon=>(lon-lon0)*R*k,y:lat=>(m0-merc(lat))*k,lon:x=>lon0+x/(k*R),lat:y=>imerc(m0-y/k)};
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("aria-label",M.aria);svg.innerHTML="";
-  const deg=k*R;
-  el("rect",{width:W,height:H,fill:"#08161d"},svg);
-  const g=el("g",{class:"g-grid"},svg);
-  const lonA=Math.ceil(P.lon(0)),lonB=Math.floor(P.lon(W)),latA=Math.ceil(P.lat(H)),latB=Math.floor(P.lat(0));
-  for(let l=Math.ceil(lonA/5)*5;l<=lonB;l+=5)el("line",{x1:P.x(l),x2:P.x(l),y1:0,y2:H},g);
-  for(let l=Math.ceil(latA/5)*5;l<=latB;l+=5)el("line",{x1:0,x2:W,y1:P.y(l),y2:P.y(l)},g);
-  const land=[EUR,AFR,UK,...ISL].map(path).join("");
-  el("path",{d:land,fill:"#0f2c36",stroke:"#0f2c36","stroke-width":deg*1.5,"stroke-linejoin":"round"},svg);
-  const sh=el("path",{d:land,fill:"#143a46",stroke:"#143a46","stroke-width":deg*.62,"stroke-linejoin":"round"},svg);
-  const ld=el("path",{d:land,fill:"#262619",stroke:"#5f5c42","stroke-width":1.1,"stroke-linejoin":"round"},svg);
-  /* soundings */
-  const sg=el("g",{},svg);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const step=Math.max(78,deg*1.7);const cb=document.querySelector(".cartbox"),sb=svg.getBoundingClientRect(),cbr=wide&&cb?cb.getBoundingClientRect():null;
-  const cr=wide?Math.min(78,H*.1):42,cx=wide?Math.max(P.x(-23.5),cr+40):cr+26,cy=wide?Math.min(P.y(31),H-cr-60):H-cr-40;
-  const busy=(x,y)=>(cbr&&x>cbr.left-sb.left-20&&x<cbr.right-sb.left+20&&y>cbr.top-sb.top-20&&y<cbr.bottom-sb.top+20)||Math.hypot(x-cx,y-cy)<cr+26||y<70||(wide&&Math.abs(y-(P.y(36.6)-16))<16&&Math.abs(x-P.x(-15.5))<130)||(wide&&y>H-90&&x<(cbr?cbr.left-sb.left:40)+300)||(wide&&Math.abs(y-P.y(40.2))<26&&Math.abs(x-((cbr?cbr.right-sb.left:W*.4)+P.x(-9.6))/2)<130);
-  for(let y=40;y<H-30;y+=step)for(let x=30;x<W-30;x+=step){const px=x+rnd()*step*.7,py=y+rnd()*step*.7;let onL=false,onS=false;try{onL=ld.isPointInFill(new DOMPoint(px,py));onS=sh.isPointInStroke(new DOMPoint(px,py))||sh.isPointInFill(new DOMPoint(px,py))}catch(e){}if(onL||busy(px,py))continue;const v=onS?Math.round(18+rnd()*160):Math.round(2100+rnd()*3100);const t=el("text",{x:px.toFixed(0),y:py.toFixed(0),class:"snd"},sg);t.textContent=v;}
-  /* labels */
-  const lab=(txt,lon,lat,cls,size)=>{const t=el("text",{x:P.x(lon),y:P.y(lat),class:cls,"text-anchor":"middle"},svg);if(size)t.setAttribute("font-size",size);t.textContent=txt;return t};
-  if(wide){const t=el("text",{x:((cbr?cbr.right-sb.left:W*.4)+P.x(-9.6))/2,y:P.y(40.2),class:"lbl-sea","text-anchor":"middle","font-size":24},svg);t.textContent=M.atl}else lab(M.atl,-10.6,46.9,"lbl-sea",13);
-  lab(M.bis,-5.4,44.55,"lbl-sea",wide?16:11);
-  lab(M.med,4.3,38.6,"lbl-sea",wide?15:11);
-  [["fr",2.4,46.6],["es",-3.8,40.2],["pt",-7.9,wide?39.7:40.7],["ma",-6.2,31.7],["dz",3.2,34.3]].forEach(([c,a,b])=>lab(M[c],a,b,"lbl-land"));
-  if(P.y(51.3)>90)lab(M.uk,-2,51.3,"lbl-land");
-  /* degree labels + neatline */
-  const fr=el("g",{},svg);const m=10;
-  el("rect",{x:m,y:m,width:W-2*m,height:H-2*m,fill:"none",stroke:"#3a5c66"},fr);
-  for(let l=lonA;l<=lonB;l++){const x=P.x(l),x2=P.x(l+1);if(l%2===0){el("rect",{x,y:m,width:Math.max(0,Math.min(x2,W-m)-x),height:4,fill:"#3a5c66"},fr);el("rect",{x,y:H-m-4,width:Math.max(0,Math.min(x2,W-m)-x),height:4,fill:"#3a5c66"},fr)}if(wide&&l%5===0&&x>60&&x<W-300){const t=el("text",{x:x+4,y:H-m-10,class:"lbl-deg"},fr);t.textContent=Math.abs(l)+"°"+(l<0?"W":l>0?"E":"")}}
-  for(let l=latA;l<=latB;l++){const y=P.y(l),y2=P.y(l+1);if(l%2===0){el("rect",{x:m,y:y2,width:4,height:Math.max(0,y-y2),fill:"#3a5c66"},fr);el("rect",{x:W-m-4,y:y2,width:4,height:Math.max(0,y-y2),fill:"#3a5c66"},fr)}if(l%5===0&&y>60&&y<H-40&&(wide||y>P.y(43))){const t=el("text",{x:W-m-10,y:y-5,class:"lbl-deg","text-anchor":"end"},fr);t.textContent=l+"°N"}}
-  /* compass rose */
-  if(!wide||P.lon(0)<-26){const c=el("g",{transform:`translate(${cx} ${cy})`,id:"rose"},svg);
-    el("circle",{r:cr,fill:"none",stroke:"#2f525c"},c);el("circle",{r:cr*.82,fill:"none",stroke:"#2f525c","stroke-dasharray":"1 3"},c);
-    for(let i=0;i<72;i++){const a=i*5*R,r1=cr*(i%2?.93:.86);el("line",{x1:Math.sin(a)*r1,y1:-Math.cos(a)*r1,x2:Math.sin(a)*cr,y2:-Math.cos(a)*cr,stroke:"#3a5c66"},c)}
-    const n=el("g",{id:"needle"},c);
-    [[0,1],[90,.62],[180,.62],[270,.62],[45,.42],[135,.42],[225,.42],[315,.42]].forEach(([a,s])=>{const L=cr*.78*s,w=cr*.09;el("path",{d:`M0 ${-L}L${w} 0L0 ${w*.3}L${-w} 0Z`,fill:a===0?"#ec4b93":"#c3d0cc",opacity:a===0?1:.75,transform:`rotate(${a})`},n)});
-    const t=el("text",{y:-cr-8,"text-anchor":"middle",class:"lbl-deg"},c);t.textContent="N";}
-  /* scale bar */
-  const nm=wide?300:200,len=nm*(deg/(60*Math.cos(P.lat(H/2)*R)));
-  const sy=H-m-44;
-  if(wide){const s=el("g",{transform:`translate(${cbr?cbr.left-sb.left+6:40} ${sy})`},svg);for(let i=0;i<4;i++)el("rect",{x:i*len/4,y:0,width:len/4,height:5,fill:i%2?"#08161d":"#a3b9b6",stroke:"#a3b9b6","stroke-width":.8},s);const t=el("text",{x:0,y:-7,class:"lbl-deg"},s);t.textContent=`0 — ${nm} ${M.scale}`;}
-  /* riga leg + next leg */
-  const lg=el("g",{class:"later",style:"--d:2.6s"},svg);
-  const pa=[P.x(2.15),P.y(48.93)],rg=[Math.min(P.x(8.6),W-m-14),Math.max(P.y(51.2),m+70)];
-  el("defs",{},svg).innerHTML='<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ec4b93"/></marker>';
-  el("path",{d:`M${pa[0]} ${pa[1]}L${rg[0]} ${rg[1]}`,class:"leg","marker-end":"url(#ar)"},lg);
-  const rt=el("text",{x:rg[0]-6,y:rg[1]+26,"text-anchor":"end"},lg);
-  rt.innerHTML=`<tspan font-weight="600" font-size="12.5" fill="#e4ece8" style="font-family:Archivo,sans-serif;paint-order:stroke;stroke:#08161d;stroke-width:4px">${esc(M.riga)}</tspan><tspan x="${rg[0]-6}" dy="16" font-size="13" fill="#a3b9b6" font-style="italic" style="font-family:'Instrument Serif',serif;paint-order:stroke;stroke:#08161d;stroke-width:4px">${esc(M.rigaS)}</tspan>`;
-  const rb=[P.x(-6.84),P.y(34.02)],nx=[Math.max(P.x(wide?-15.5:-11.8),m+30),P.y(wide?36.6:36.9)];
-  el("path",{d:`M${rb[0]} ${rb[1]}Q${(rb[0]+nx[0])/2} ${nx[1]+(rb[1]-nx[1])*.1} ${nx[0]} ${nx[1]}`,class:"leg","marker-end":"url(#ar)"},lg);
-  const nt=el("text",{x:nx[0]+(wide?0:4),y:nx[1]-12,"text-anchor":wide?"middle":"start"},lg);nt.innerHTML=`<tspan font-weight="600" font-size="${wide?13:11.5}" fill="#ff7ab3" style="font-family:Archivo,sans-serif;paint-order:stroke;stroke:#08161d;stroke-width:4px">${esc(M.next)}</tspan>`;
-  /* route */
-  const rg2=el("g",{},svg);const r=el("path",{d:smooth(ROUTE),class:"route"},rg2);const L=r.getTotalLength();r.style.strokeDasharray=L;r.style.setProperty("--len",L);
-  WPS.forEach((w,i)=>{const a=el("a",{href:w.to,class:"wp",style:`--d:${.5+i*.6}s`,tabindex:"0"},svg);a.setAttribute("aria-label",M[w.k]+", "+M[w.k+"S"]);
-    const x=P.x(w.ll[0]),y=P.y(w.ll[1]);
-    if(w.now)el("circle",{cx:x,cy:y,r:6,class:"pulse"},a);
-    el("circle",{cx:x,cy:y,r:6,class:"ring"},a);el("circle",{cx:x,cy:y,r:2.4,fill:"#ec4b93"},a);
-    const mt=!wide&&w.k==="tiz",dx=mt?14:w.dx,dy=mt?-6:w.dy,an=mt?"start":w.anchor;
-    const t=el("text",{x:x+dx,y:y+dy,"text-anchor":an},a);t.textContent=M[w.k];
-    const s=el("text",{x:x+dx,y:y+dy+16,"text-anchor":an,class:"sub"},a);s.textContent=M[w.k+"S"];});
-  /* vessel */
-  const ves=el("g",{class:"vessel"},svg);
-  el("circle",{r:8,fill:"#08161d",stroke:"#e4ece8","stroke-width":1.6},ves);
-  el("circle",{r:3.6,fill:"none",stroke:"#e4ece8","stroke-width":1.4},ves);
-  el("line",{x1:0,y1:-8,x2:0,y2:-26,stroke:"#e4ece8","stroke-width":1.6},ves);
-  el("line",{x1:-11,y1:0,x2:11,y2:0,stroke:"#e4ece8","stroke-width":1},ves);
-  let best=0,bd=1e9;for(let i=0;i<=L;i+=4){const q=r.getPointAtLength(i),d=Math.hypot(q.x-P.x(-6.84),q.y-P.y(34.02));if(d<bd){bd=d;best=i}}
-  const place=t=>{const lt=Math.max(1,t),q=r.getPointAtLength(lt),q0=r.getPointAtLength(lt-1),ang=Math.atan2(q.y-q0.y,q.x-q0.x)*180/Math.PI+90;ves.setAttribute("transform",`translate(${q.x} ${q.y}) rotate(${ang})`)};
-  if(first&&!reduce){const t0=performance.now()+300,dur=2800;const step=now=>{const k2=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k2,4);place((best-22)*e);if(k2<1)requestAnimationFrame(step)};place(0);requestAnimationFrame(step)}else place(best-22);
-  if(first&&!reduce){svg.classList.add("drawn");first=false}else{svg.classList.remove("drawn")}
+/* ---------- boats ---------- */
+function drawBoat(g,x,y,ang,s,col,t,seed){
+ const bob=Math.sin(t*2.2+seed)*.6;
+ g.save();g.translate(x,y+bob);g.rotate(ang+Math.PI/2);
+ g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(1.2*s/6,1.5*s/6,s*.45,s*.9,0,0,7);g.fill();
+ g.fillStyle=col;g.beginPath();g.moveTo(0,-s);g.quadraticCurveTo(s*.55,-s*.2,s*.38,s*.85);g.lineTo(-s*.38,s*.85);g.quadraticCurveTo(-s*.55,-s*.2,0,-s);g.fill();
+ g.fillStyle="#f4f1e6";g.beginPath();g.moveTo(-s*.05,-s*.7);g.lineTo(s*1.1*Math.sin(t*.7+seed)*.15+s*.85,s*.25);g.lineTo(-s*.05,s*.45);g.closePath();g.fill();
+ g.restore()}
+
+class SeaMap{
+ constructor(canvas,o){this.c=canvas;this.g=canvas.getContext("2d");this.o=o;this.cam={x:mx(o.start[0]),y:my(o.start[1]),z:o.startZ||2000};this.fly=null;this.on=true;this.t0=performance.now();
+  this.waves=[];this.boats=[];this.hover=null;
+  const ro=new ResizeObserver(()=>this.resize());ro.observe(canvas);this.resize();
+  new IntersectionObserver(es=>{this.on=es[0].isIntersecting;if(this.on)this.loop()}).observe(canvas);
+  this.loop=this.loop.bind(this);this.loop()}
+ resize(){const d=Math.min(2,devicePixelRatio||1);this.d=d;this.w=this.c.clientWidth;this.h=this.c.clientHeight;this.c.width=Math.round(this.w*d);this.c.height=Math.round(this.h*d);if(this.o.onResize)this.o.onResize(this);this.draw(performance.now())}
+ landChanged(){this.waves=[];let n=0,seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;while(this.waves.length<520&&n<3000){n++;const x=rnd(),y=.12+rnd()*.62;if(!onLand(x,y))this.waves.push([x,y,rnd()*6.28])}this.draw(performance.now())}
+ sx(x){let dx=x-this.cam.x;dx-=Math.round(dx);return this.w/2+dx*this.cam.z}
+ sy(y){return this.h/2+(y-this.cam.y)*this.cam.z}
+ off(x){return Math.round(this.cam.x-x)}
+ zWorld(){return this.h/(my(-56)-my(76))}
+ fitBox(lls,pad,maxZ){const tr=track(lls,true);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of tr.u){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const p=pad||{t:60,r:60,b:60,l:60};let z=Math.min((this.w-p.l-p.r)/Math.max(1e-4,x1-x0),(this.h-p.t-p.b)/Math.max(1e-4,y1-y0));z=Math.max(this.zWorld()*.9,Math.min(maxZ||60000,z));
+  return {x:(x0+x1)/2-((p.l-p.r)/2)/z,y:(y0+y1)/2-((p.t-p.b)/2)/z,z}}
+ flyTo(c,dur){if(reduce||!dur){this.cam={...c};this.fly=null;this.draw(performance.now());return}const a={...this.cam};let dx=c.x-a.x;dx-=Math.round(dx);const b={x:a.x+dx,y:c.y,z:c.z};
+  const dist=Math.hypot(dx,b.y-a.y)*Math.min(a.z,b.z)/this.w;this.fly={a,b,t0:performance.now(),dur,bump:Math.min(1.6,Math.log(1+dist)*.9)};this.loop()}
+ loop(){if(this._raf)return;const f=now=>{this._raf=0;this.step(now);this.draw(now);if(this.on&&!document.hidden&&(!reduce||this.fly))this._raf=requestAnimationFrame(f)};this._raf=requestAnimationFrame(f)}
+ step(now){const F=this.fly;if(F){let k=Math.min(1,(now-F.t0)/F.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+   const lz=Math.log(F.a.z)+(Math.log(F.b.z)-Math.log(F.a.z))*e-F.bump*Math.sin(Math.PI*e);this.cam={x:F.a.x+(F.b.x-F.a.x)*e,y:F.a.y+(F.b.y-F.a.y)*e,z:Math.exp(lz)};
+   if(k>=1){this.fly=null;this.cam.x-=Math.floor(this.cam.x)}}
+  if(this.o.step)this.o.step(this,now)}
+ poly(tr,upto){const g=this.g,k=this.off(tr.u[0][0]);g.beginPath();let first=true;for(let i=0;i<tr.u.length;i++){if(upto!=null&&tr.L[i]>upto){const p=at(tr,upto);g.lineTo(this.sx0(p[0]+k),this.sy(p[1]));break}const [x,y]=tr.u[i];const X=this.sx0(x+k),Y=this.sy(y);first?g.moveTo(X,Y):g.lineTo(X,Y);first=false}}
+ sx0(x){return this.w/2+(x-this.cam.x)*this.cam.z}
+ draw(now){const g=this.g,w=this.w,h=this.h,d=this.d,cam=this.cam,t=(now-this.t0)/1000;if(!w)return;
+  g.setTransform(d,0,0,d,0,0);
+  const bg=g.createRadialGradient(w*.62,h*.45,0,w*.62,h*.45,Math.max(w,h)*.8);bg.addColorStop(0,"#0d2530");bg.addColorStop(1,"#071319");g.fillStyle=bg;g.fillRect(0,0,w,h);
+  /* graticule */
+  const dpp=360/cam.z;const st=[1,2,5,10,15,30].find(s=>s/dpp>70)||30;g.strokeStyle="rgba(150,195,205,.09)";g.lineWidth=1;g.beginPath();
+  const lo0=ilon(cam.x-w/2/cam.z),lo1=ilon(cam.x+w/2/cam.z);for(let l=Math.ceil(lo0/st)*st;l<=lo1;l+=st){const X=this.sx0(mx(l));g.moveTo(X,0);g.lineTo(X,h)}
+  const la1=ilat(Math.max(0,cam.y-h/2/cam.z)),la0=ilat(Math.min(1,cam.y+h/2/cam.z));for(let l=Math.ceil(la0/st)*st;l<=la1;l+=st){const Y=this.sy(my(l));g.moveTo(0,Y);g.lineTo(w,Y)}g.stroke();
+  /* waves */
+  g.strokeStyle="rgba(120,175,190,.22)";g.lineWidth=1;const wl=Math.max(3,Math.min(7,cam.z/600));
+  for(const [x,y,ph] of this.waves){const X=this.sx(x),Y=this.sy(y);if(X<-10||X>w+10||Y<-10||Y>h+10)continue;const a=.5+.5*Math.sin(t*1.3+ph);if(a<.2)continue;g.globalAlpha=a;g.beginPath();g.moveTo(X-wl,Y);g.quadraticCurveTo(X-wl/2,Y-wl*.55,X,Y);g.quadraticCurveTo(X+wl/2,Y+wl*.55,X+wl,Y);g.stroke()}g.globalAlpha=1;
+  /* land */
+  if(LAND){const s=cam.z/U;for(let k=-1;k<=1;k++){const ox=w/2+(k-cam.x)*cam.z;if(ox>w||ox+cam.z<0)continue;
+    g.setTransform(d*s,0,0,d*s,d*ox,d*(h/2-cam.y*cam.z));
+    g.lineJoin="round";g.strokeStyle="rgba(20,58,70,.9)";g.lineWidth=14/s;g.stroke(LAND);g.strokeStyle="#16404c";g.lineWidth=6/s;g.stroke(LAND);
+    g.fillStyle="#262619";g.fill(LAND,"evenodd");g.strokeStyle="#6a6648";g.lineWidth=1/s;g.stroke(LAND)}
+   g.setTransform(d,0,0,d,0,0)}
+  if(this.o.draw)this.o.draw(this,g,t,now)}
 }
 
-/* ---------- language ---------- */
-function apply(l){
-  lang=l;document.documentElement.lang=l;
-  try{localStorage.setItem("ys-lang",l)}catch(e){}
-  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v!=null)e.textContent=v});
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
-  renderLog(document.getElementById("log1"),LOG);renderLog(document.getElementById("log2"),ENG);renderTools();
-  document.getElementById("copied").textContent="";
-  draw();prepReveal();onScroll();
-}
+/* ---------- hero map ---------- */
+const maps=[];
+const lanes=LANES.map(l=>track(l,true));
+const ambient=[];lanes.forEach((tr,i)=>{for(let j=0;j<2;j++)ambient.push({tr,s:((i*.37+j*.5)%1)*tr.len,v:.0045+((i*7+j*3)%5)*.0007,dir:j?-1:1,seed:i*3+j})});
+let sel=null,voyTr=null,voyS=0,arcTr=null,arcS=0,arcT0=0,autoTimer=null,userPicked=false;
+const heroCanvas=document.getElementById("world");
+const isWide=()=>innerWidth>900;
+function heroPad(m){if(!isWide())return {t:56,r:56,b:56,l:56};const cart=document.querySelector(".cart").getBoundingClientRect();const card=document.querySelector(".card").getBoundingClientRect();return {t:110,r:Math.max(60,m.w-card.left+40),b:130,l:Math.min(m.w*.45,cart.right+40)}}
+function worldCam(m){const z=m.zWorld()*(isWide()?1.05:1.6);return {x:mx(isWide()?8:-2),y:my(isWide()?24:30),z}}
+const hero=new SeaMap(heroCanvas,{start:RABAT,startZ:9000,
+ onResize(m){if(!m._init){m._init=1;return}if(!m.fly)m.flyTo(sel?m.fitBox([RABAT,sel.ll],heroPad(m),9000):worldCam(m),0)},
+ step(m,now){const dt=Math.min(.05,(now-(m._last||now))/1000);m._last=now;for(const b of ambient){b.s+=b.v*dt*b.dir*.9;if(b.s>b.tr.len)b.s-=b.tr.len;if(b.s<0)b.s+=b.tr.len}
+  if(arcTr&&now>arcT0){arcS=Math.min(arcTr.len,arcS+dt*Math.max(arcTr.len/3.2,.02))}},
+ draw(m,g,t,now){
+  /* lanes */
+  g.setLineDash([2,6]);g.strokeStyle="rgba(163,185,182,.14)";g.lineWidth=1;for(const tr of lanes){m.poly(tr);g.stroke()}g.setLineDash([]);
+  /* ambient boats + wakes */
+  const bs=Math.max(6.5,Math.min(11,m.cam.z/420));
+  for(const b of ambient){const k=m.off(b.tr.u[0][0]);g.strokeStyle="rgba(228,236,232,.35)";g.lineWidth=1.2;g.beginPath();for(let i=0;i<14;i++){const p=at(b.tr,b.s-b.dir*i*.0025);const X=m.sx0(p[0]+k),Y=m.sy(p[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.globalAlpha=.55;g.stroke();g.globalAlpha=1;
+   const p=at(b.tr,b.s),X=m.sx0(p[0]+k),Y=m.sy(p[1]);if(X<-20||X>m.w+20||Y<-20||Y>m.h+20)continue;drawBoat(g,X,Y,p[2]+(b.dir<0?Math.PI:0),bs,"#c9d6d2",t,b.seed)}
+  /* lighthouse at Rabat */
+  const RX=m.sx(mx(RABAT[0])),RY=m.sy(my(RABAT[1]));const beam=t*.9;const L=Math.min(260,m.cam.z/14+40);
+  const gr=g.createRadialGradient(RX,RY,0,RX,RY,L);gr.addColorStop(0,"rgba(255,122,179,.45)");gr.addColorStop(1,"rgba(255,122,179,0)");g.fillStyle=gr;g.beginPath();g.moveTo(RX,RY);g.arc(RX,RY,L,beam-.22,beam+.22);g.closePath();g.fill();g.beginPath();g.moveTo(RX,RY);g.arc(RX,RY,L*.7,beam+Math.PI-.18,beam+Math.PI+.18);g.closePath();g.fill();
+  /* destinations */
+  for(const D of DEST){const X=m.sx(mx(D.ll[0])),Y=m.sy(my(D.ll[1]));if(X<-40||X>m.w+40||Y<-40||Y>m.h+40)continue;const on=sel&&sel.id===D.id;
+   g.fillStyle=on?"#ff7ab3":"#08161d";g.strokeStyle=on?"#fff":"#ec4b93";g.lineWidth=2;g.beginPath();g.arc(X,Y,on?6:4.5,0,7);g.fill();g.stroke();
+   if(on){const r=8+((t*14)%22);g.strokeStyle=`rgba(236,75,147,${1-(r-8)/22})`;g.beginPath();g.arc(X,Y,r,0,7);g.stroke()}
+   g.font="600 12.5px Archivo, sans-serif";g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#08161d";g.fillStyle=on?"#fff":"#e4ece8";const tx=X+10,ty=Y-8;g.strokeText(D.n[lang],tx,ty);g.fillText(D.n[lang],tx,ty)}
+  /* Rabat marker */
+  g.fillStyle="#ec4b93";g.beginPath();g.arc(RX,RY,4,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke();
+  g.font="italic 14px 'Instrument Serif', serif";g.lineWidth=4;g.strokeStyle="#08161d";g.fillStyle="#c9bb8b";const rl="Rabat · ESSEC";g.strokeText(rl,RX-12-g.measureText(rl).width,RY+18);g.fillText(rl,RX-12-g.measureText(rl).width,RY+18);
+  /* arc + main boat */
+  if(arcTr){g.setLineDash([7,6]);g.strokeStyle="rgba(236,75,147,.35)";g.lineWidth=1.5;m.poly(arcTr);g.stroke();g.setLineDash([]);
+   g.strokeStyle="#ec4b93";g.lineWidth=2.6;g.lineCap="round";m.poly(arcTr,arcS);g.stroke();
+   const k=m.off(arcTr.u[0][0]);g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=1.4;g.beginPath();for(let i=0;i<18;i++){const p=at(arcTr,arcS-i*.0022);const X=m.sx0(p[0]+k)+Math.sin(i*.9+t*6)*i*.12,Y=m.sy(p[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.globalAlpha=.7;g.stroke();g.globalAlpha=1;
+   const p=at(arcTr,arcS);drawBoat(g,m.sx0(p[0]+k),m.sy(p[1]),p[2],Math.max(9,Math.min(14,m.cam.z/500)),"#ec4b93",t,0);
+   const dist=document.getElementById("dk");if(dist&&sel){const f=arcS/arcTr.len,K=Math.round(km(RABAT,sel.ll)*f);dist.textContent=K.toLocaleString(lang==="fr"?"fr-FR":"en-GB")+" km";}}
+ }});
+maps.push(hero);
+
+function select(D,user){
+ if(user){userPicked=true;stopAuto()}
+ sel=D;document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===(D?D.id:"world"))));
+ if(!D){arcTr=null;hero.flyTo(worldCam(hero),2200);renderCard();return}
+ arcTr=track([RABAT,D.ll],true);arcS=reduce?arcTr.len:0;arcT0=performance.now()+(reduce?0:900);
+ hero.flyTo(hero.fitBox([RABAT,D.ll],heroPad(hero),9000),2400);renderCard()}
+function renderCard(){const c=document.querySelector(".card"),L=T[lang];
+ if(!sel){c.innerHTML=`<h2 class="cn">${esc(L["dest.world"])}</h2><p class="cc">${esc(L["dest.sub"])}</p><p class="ct">${esc(L["dest.worldtxt"])}</p><p class="ch">${esc(L["dest.pick"])}</p><a class="btn p" href="mailto:yanissarkis@gmail.com">${esc(L["c.write"])}</a>`;return}
+ const D=sel,K=km(RABAT,D.ll),nm=K/1.852,days=nm/6/24,fmt=n=>Math.round(n).toLocaleString(lang==="fr"?"fr-FR":"en-GB");
+ const subj=encodeURIComponent((lang==="fr"?"Stage mai – juillet 2027 · ":"Internship May – July 2027 · ")+D.n[lang]);
+ c.innerHTML=`<h2 class="cn">${esc(D.n[lang])}</h2><p class="cc">${esc(D.c[lang])} · ${esc(L["dest.sub"])}</p><p class="ct">${esc(D.t[lang])}</p>
+ <dl class="cs"><div><dt>${esc(L["dest.dist"])}</dt><dd id="dk">${reduce?fmt(K)+" km":"0 km"}</dd><dd class="sm">${fmt(nm)} NM</dd></div><div><dt>${esc(L["dest.sail"])}</dt><dd>${days<1?"< 1":Math.round(days)} ${esc(L["dest.days"])}</dd></div><div><dt>${esc(L["dest.time"])}</dt><dd id="lt">–</dd></div></dl>
+ <a class="btn p" href="mailto:yanissarkis@gmail.com?subject=${subj}">${esc(L["dest.cta"])}</a>`;tick()}
+function tick(){const e=document.getElementById("lt");if(e&&sel){try{e.textContent=new Intl.DateTimeFormat(lang==="fr"?"fr-FR":"en-GB",{hour:"2-digit",minute:"2-digit",timeZone:sel.tz}).format(new Date())}catch(x){e.textContent="–"}}}
+setInterval(tick,20000);
+function startAuto(){if(reduce||userPicked)return;stopAuto();let i=0;autoTimer=setInterval(()=>{if(document.hidden)return;select(DEST[i%DEST.length]);i++},7000)}
+function stopAuto(){if(autoTimer)clearInterval(autoTimer);autoTimer=null}
+heroCanvas.addEventListener("click",e=>{const r=heroCanvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=22;for(const D of DEST){const d=Math.hypot(hero.sx(mx(D.ll[0]))-x,hero.sy(my(D.ll[1]))-y);if(d<bd){bd=d;best=D}}if(best)select(best,true)});
+heroCanvas.addEventListener("pointermove",e=>{const r=heroCanvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=false;for(const D of DEST){if(Math.hypot(hero.sx(mx(D.ll[0]))-x,hero.sy(my(D.ll[1]))-y)<22)hit=true}heroCanvas.style.cursor=hit?"pointer":"grab";
+ const X=hero.cam.x+(x-hero.w/2)/hero.cam.z,Y=hero.cam.y+(y-hero.h/2)/hero.cam.z;const lo=ilon(X-Math.floor(X)),la=ilat(Math.max(0,Math.min(1,Y)));const f=(v,p,n)=>{const a=Math.abs(v),dd=Math.floor(a),mm=((a-dd)*60).toFixed(1);return `${String(dd).padStart(p,"0")}°${mm.padStart(4,"0")}′${v>=0?n[0]:n[1]}`};const o=document.getElementById("ll");if(o)o.textContent=f(la,2,"NS")+"  "+f(lo,3,"EW")});
+/* drag to pan */
+{let dn=null;heroCanvas.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn={x:e.clientX,y:e.clientY,c:{...hero.cam},moved:false}});
+ addEventListener("pointermove",e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.hypot(dx,dy)>4){dn.moved=true;stopAuto();userPicked=true}hero.fly=null;hero.cam={x:dn.c.x-dx/hero.cam.z,y:Math.max(.15,Math.min(.75,dn.c.y-dy/hero.cam.z)),z:hero.cam.z};hero.loop()});
+ addEventListener("pointerup",()=>{dn=null})}
+
+function renderChips(){document.getElementById("chips").innerHTML=DEST.map(D=>`<button type="button" class="chip" data-id="${D.id}" aria-pressed="${sel&&sel.id===D.id}">${esc(D.n[lang])}</button>`).join("")+`<button type="button" class="chip w" data-id="world" aria-pressed="${!sel}">${esc(T[lang]["dest.world"])}</button>`;
+ document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>select(DEST.find(D=>D.id===b.dataset.id)||null,true)))}
+
+/* ---------- voyage map ---------- */
+const vCanvas=document.getElementById("vmap");
+const voyPts=VOY.slice(0,5).map(v=>v.ll);
+voyTr=track(voyPts.concat([[-20,30]]),true);
+const voyStops=voyPts.map(p=>{const X=mx(p[0]),Y=my(p[1]);let bi=0,bd=1e9;voyTr.u.forEach(([x,y],i)=>{const d=Math.hypot(x-X,y-Y);if(d<bd){bd=d;bi=i}});return voyTr.L[bi]}).concat([voyTr.len]);
+let voyTarget=0,vIdx=0;
+const vmap=new SeaMap(vCanvas,{start:VOY[0].ll,startZ:6000,
+ onResize(m){if(!m._i){m._i=1;return}goStep(vIdx,0)},
+ step(m,now){const dt=Math.min(.05,(now-(m._last||now))/1000);m._last=now;const diff=voyTarget-voyS;voyS+=reduce?diff:diff*Math.min(1,dt*1.8)},
+ draw(m,g,t){g.setLineDash([6,6]);g.strokeStyle="rgba(236,75,147,.3)";g.lineWidth=1.5;m.poly(voyTr);g.stroke();g.setLineDash([]);g.strokeStyle="#ec4b93";g.lineWidth=2.6;m.poly(voyTr,voyS);g.stroke();
+  VOY.slice(0,5).forEach((v,i)=>{const X=m.sx(mx(v.ll[0])),Y=m.sy(my(v.ll[1]));const on=i===vIdx;g.fillStyle=on?"#ec4b93":"#08161d";g.strokeStyle=on?"#fff":"#ec4b93";g.lineWidth=2;g.beginPath();g.arc(X,Y,on?6:4,0,7);g.fill();g.stroke();
+   g.font=on?"600 14px Archivo, sans-serif":"500 12px Archivo, sans-serif";g.lineWidth=4;g.strokeStyle="#08161d";g.fillStyle=on?"#fff":"#a3b9b6";g.strokeText(v.h[lang],X+11,Y-9);g.fillText(v.h[lang],X+11,Y-9)});
+  const k=m.off(voyTr.u[0][0]);const p=at(voyTr,voyS);g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.3;g.beginPath();for(let i=0;i<16;i++){const q=at(voyTr,voyS-i*.0012);const X=m.sx0(q[0]+k),Y=m.sy(q[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();
+  drawBoat(g,m.sx0(p[0]+k),m.sy(p[1]),p[2],12,"#ec4b93",t,1)}});
+maps.push(vmap);
+function goStep(i,dur){vIdx=i;voyTarget=voyStops[Math.min(i,voyStops.length-1)];const v=VOY[i];const z=Math.max(vmap.zWorld(),vmap.w/(v.span/360));vmap.flyTo({x:mx(v.ll[0]),y:my(v.ll[1]),z},dur);document.querySelectorAll(".step").forEach((s,j)=>s.classList.toggle("on",j===i))}
+function renderSteps(){const L=lang;document.getElementById("steps").innerHTML=VOY.map((v,i)=>`<article class="step" data-i="${i}"><h3 class="sh">${esc(v.h[L])}</h3><div class="sd">${esc(v.d[L])}</div><p>${esc(v.p[L])}</p>${v.last?`<a class="btn p" href="#contact">${esc(T[L]["cta.contact"])}</a>`:""}</article>`).join("");
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)goStep(+e.target.dataset.i,1800)})},{rootMargin:"-45% 0px -45% 0px"});document.querySelectorAll(".step").forEach(s=>io.observe(s))}
+
+/* ---------- page ---------- */
+const renderLog=(el,rows)=>{const track0=el.querySelector(".track").outerHTML;el.innerHTML=track0+rows.map(r=>`<article class="entry"${r.id?` id="${r.id}"`:""}><div class="e-date">${esc(pick(r.date,lang))}</div><div class="e-pos">${esc(pick(r.pos,lang)||"—")}</div><div><h3 class="e-role">${esc(pick(r.role,lang))}</h3><div class="e-org">${esc(pick(r.org,lang))}</div><ul class="e-pts">${r.pts[lang].map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></article>`).join("")};
+const renderTools=()=>{document.getElementById("tools").innerHTML=TOOLS.map(([v,ns])=>`<div><span>${ns.map(n=>esc(n.includes("|")?n.split("|")[lang==="fr"?0:1]:n)).join(", ")}</span><span>${esc(T[lang].lv[v-1])}</span></div>`).join("")};
+function splitName(){const h=document.getElementById("name");if(reduce||h.dataset.s)return;h.dataset.s=1;h.innerHTML=h.textContent.split(" ").map((w,i)=>`<span class="wd"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ")}
+function apply(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem("ys-lang",l)}catch(e){}
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v!=null)e.textContent=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+ const mq=document.getElementById("marq");mq.innerHTML=`<span>${esc(T[l].marq.repeat(4))}</span><span aria-hidden="true">${esc(T[l].marq.repeat(4))}</span>`;
+ renderLog(document.getElementById("log1"),LOG);renderLog(document.getElementById("log2"),ENG);renderTools();renderChips();renderCard();renderSteps();
+ const c=document.getElementById("copied");if(c)c.textContent="";heroCanvas.setAttribute("aria-label",l==="fr"?"Carte du monde interactive : choisissez une ville pour voir un bateau partir de Rabat.":"Interactive world map: pick a city to watch a boat sail from Rabat.");onScroll()}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>apply(b.dataset.lang)));
-
-/* ---------- motion ---------- */
-let io=null;
-function prepReveal(){
-  if(reduce||!("IntersectionObserver" in window))return;
-  if(io)io.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-  /* entries stay visible; only the track and dots answer the scroll */
-}
-const nav=document.getElementById("nav"),links=[...document.querySelectorAll(".links a")];
-let ticking=false;
-function onScroll(){
-  ticking=false;const vh=innerHeight;
-  nav.classList.toggle("solid",scrollY>40);
-  document.querySelectorAll(".log").forEach(lg=>{const b=lg.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.62-b.top)/b.height));lg.querySelector(".fill").style.setProperty("--p",p.toFixed(3));lg.querySelectorAll(".entry").forEach(e=>e.classList.toggle("on",e.getBoundingClientRect().top+36<vh*.62))});
-  const n=document.getElementById("needle");if(n&&!reduce)n.setAttribute("transform",`rotate(${(scrollY*.06)%360})`);
-  let cur=null;for(const a of links){const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<vh*.4)cur=a}
-  links.forEach(a=>a.classList.toggle("on",a===cur));
-}
+const nav=document.getElementById("nav"),links=[...document.querySelectorAll(".links a")];let ticking=false;
+function onScroll(){ticking=false;const vh=innerHeight;nav.classList.toggle("solid",scrollY>40);
+ document.querySelectorAll(".log").forEach(lg=>{const b=lg.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.62-b.top)/b.height));lg.querySelector(".fill").style.setProperty("--p",p.toFixed(3));lg.querySelectorAll(".entry").forEach(e=>e.classList.toggle("on",e.getBoundingClientRect().top+36<vh*.62))});
+ let cur=null;for(const a of links){const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<vh*.4)cur=a}links.forEach(a=>a.classList.toggle("on",a===cur))}
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+const cp=document.getElementById("copy");if(cp)cp.addEventListener("click",async()=>{const o=document.getElementById("copied");try{await navigator.clipboard.writeText("yanissarkis@gmail.com");o.textContent=T[lang]["c.copied"]}catch(e){o.textContent=T[lang]["c.nocopy"]}});
+/* reveal headings */
+if(!reduce&&"IntersectionObserver" in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});document.querySelectorAll(".h2").forEach(h=>{h.classList.add("rv");ro.observe(h)})}
 
-const fmt=(v,p,n)=>{const a=Math.abs(v),d=Math.floor(a),mm=((a-d)*60).toFixed(1);return `${String(d).padStart(p,"0")}°${mm.padStart(4,"0")}′${v>=0?n[0]:n[1]}`};
-const ll=document.getElementById("ll");
-svg.addEventListener("pointermove",e=>{if(!P)return;const b=svg.getBoundingClientRect();ll.textContent=fmt(P.lat(e.clientY-b.top),2,"NS")+"  "+fmt(P.lon(e.clientX-b.left),3,"EW")});
-
-document.getElementById("copy").addEventListener("click",async()=>{const o=document.getElementById("copied");try{await navigator.clipboard.writeText("yanissarkis@gmail.com");o.textContent=T[lang]["c.copied"]}catch(e){o.textContent=T[lang]["c.nocopy"]}});
-
-apply(lang);
+splitName();apply(lang);
+loadLand();
+setTimeout(()=>{hero.flyTo(worldCam(hero),reduce?0:3200);setTimeout(startAuto,reduce?0:4500)},reduce?0:350);
+goStep(0,0);
 }
+
 </script>
 </body>
 </html>
