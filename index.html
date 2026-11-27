@@ -326,8 +326,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </a>
   <nav class="links" aria-label="Sections">
     <a href="#profil" data-i18n="nav.profile">Profil</a>
-    <a href="#voyage" data-i18n="nav.voy">Voyage</a>
-    <a href="#journal" data-i18n="nav.log">Livre de bord</a>
+    <a href="#voyage" data-i18n="nav.voy">Parcours</a>
+    <a href="#journal" data-i18n="nav.log">Expériences</a>
     <a href="#formation" data-i18n="nav.edu">Formation</a>
     <a href="#projets" data-i18n="nav.proj">Projets</a>
     <a href="#competences" data-i18n="nav.skills">Compétences</a>
@@ -358,11 +358,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>
           <span data-i18n="cta.contact">Me contacter</span></a>
       </div>
-      <div class="chartno"><span data-i18n="hero.chart">CARTE N° YS-2027 · ÉDITION FR</span><span>34°01′N 006°50′W</span></div>
+      
     </div>
   </div>
   <aside class="card" aria-live="polite"></aside>
-  <div class="dock"><p class="dh" data-i18n="dest.h">Choisissez ma prochaine escale</p><div class="chips" id="chips"></div></div>
+  <div class="dock"><p class="dh" data-i18n="dest.h">Explorer les destinations</p><div class="chips" id="chips"></div></div>
   <div class="readout" aria-hidden="true"><span data-i18n="hero.pos">POSITION DU CURSEUR</span><br><b id="ll">34°01′N 006°50′W</b></div>
 </section>
 <div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
@@ -375,7 +375,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <p data-i18n="prof.p2">Issu d'une famille d'entrepreneurs, j'ai appris sur le terrain : sur l'eau comme moniteur de voile, dans les parcs à huîtres et les vignes de l'île de Ré, face au public pour une start-up, dans une salle de classe d'un village marocain. Je cherche un stage pour mettre ce que j'apprends en pratique et voir une entreprise de l'intérieur.</p>
       </div>
       <div class="legend">
-        <h3 data-i18n="prof.legend">LÉGENDE</h3>
+        <h3 data-i18n="prof.legend">POINTS FORTS</h3>
         <ul>
           <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#29474f"/><path d="M22 9v19" stroke="#e4ece8" stroke-width="1.6"/><path d="M22 10l9 15H22z" fill="#ec4b93"/><path d="M12 30c3 3 17 3 20 0l-2 4H14z" fill="#c9bb8b"/></svg><div><strong data-i18n="leg.t1">Leadership et responsabilité</strong><span data-i18n="leg.d1">Jusqu'à 5 catamarans et leurs équipages sous ma responsabilité ; chef d'équipage chez les scouts.</span></div></li>
           <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#29474f"/><path d="M22 8l2.4 9.6L34 20l-9.6 2.4L22 32l-2.4-9.6L10 20l9.6-2.4z" fill="none" stroke="#e4ece8" stroke-width="1.4"/><circle cx="22" cy="20" r="2.6" fill="#ec4b93"/></svg><div><strong data-i18n="leg.t2">Relationnel et persuasion</strong><span data-i18n="leg.d2">Aller vers le public pour MicroStop, répondre aux objections ; concours d'éloquence au lycée.</span></div></li>
@@ -387,12 +387,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="voyage" id="voyage" aria-labelledby="h-voy">
-  <div class="wrap vhead"><h2 class="h2" id="h-voy" data-i18n="voy.h">Le voyage jusqu'ici</h2><p class="lead" data-i18n="voy.lead">Faites défiler : la carte suit chaque escale.</p></div>
+  <div class="wrap vhead"><h2 class="h2" id="h-voy" data-i18n="voy.h">Mon parcours</h2><p class="lead" data-i18n="voy.lead">Faites défiler : la carte suit chaque escale.</p></div>
   <div class="vgrid"><div class="steps" id="steps"></div><div class="vsticky"><canvas id="vmap" role="img" aria-label="Carte du parcours de Yanis"></canvas></div></div>
 </section>
 <section class="band alt" id="journal" aria-labelledby="h-log">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-log" data-i18n="log.h">Livre de bord</h2><span class="coord" data-i18n="log.c">EXPÉRIENCES · 2020 – 2026</span></div>
+    <div class="head"><h2 class="h2" id="h-log" data-i18n="log.h">Expériences</h2><span class="coord" data-i18n="log.c"></span></div>
     <div class="logh" aria-hidden="true"><span data-i18n="log.c1">DATE</span><span data-i18n="log.c2">POSITION</span><span data-i18n="log.c3">ESCALE</span></div>
     <div class="log" id="log1"><div class="track"><div class="fill"></div></div></div>
     <h3 class="subhead" data-i18n="log.eng">Engagement</h3>
@@ -402,7 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="formation" aria-labelledby="h-edu">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-edu" data-i18n="edu.h">Ports d'attache</h2><span class="coord" data-i18n="edu.c">FORMATION</span></div>
+    <div class="head"><h2 class="h2" id="h-edu" data-i18n="edu.h">Formation</h2><span class="coord" data-i18n="edu.c"></span></div>
     <div class="edu">
       <article>
         <h3>ESSEC Business School</h3>
@@ -450,7 +450,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="competences" aria-labelledby="h-sk">
   <div class="wrap">
-    <div class="head"><h2 class="h2" id="h-sk" data-i18n="sk.h">Instruments de bord</h2><span class="coord" data-i18n="sk.c">COMPÉTENCES</span></div>
+    <div class="head"><h2 class="h2" id="h-sk" data-i18n="sk.h">Compétences</h2><span class="coord" data-i18n="sk.c"></span></div>
     <div class="skills">
       <div class="ai">
         <div>
@@ -497,7 +497,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="dest" id="contact" aria-labelledby="h-c">
   <div class="wrap">
     <div class="leg2" aria-hidden="true"><i class="a"></i><i class="b"></i><svg class="final" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 48 C160 48 300 12 560 30" fill="none" stroke="#ec4b93" stroke-width="1.6" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg></div>
-    <h2 class="h2" id="h-c"><span data-i18n="c.h1">Prochaine escale :</span> <em data-i18n="c.h2">votre équipe.</em></h2>
+    <h2 class="h2" id="h-c"><span data-i18n="c.h1">Restons</span> <em data-i18n="c.h2">en contact.</em></h2>
     <p class="lead" data-i18n="c.p">Stage de 3 mois, de mai à juillet 2027, en finance, conseil ou commerce international. Je suis prêt à partir partout dans le monde.</p>
     <div class="cgrid">
       <div><span class="k">EMAIL</span><span class="v">yanissarkis@gmail.com</span>
@@ -512,7 +512,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 </main>
 </main>
-<footer><div class="wrap"><span>© 2026 Yanis Adel Sarkis</span><span data-i18n="f.note">Carte non destinée à la navigation.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Yanis Adel Sarkis</span></div></footer>
 <script>
 {
 const T={
@@ -562,6 +562,8 @@ const TOOLS=[[4,["IA générative|Generative AI"]],[3,["PowerPoint","Canva","Goo
 
 Object.assign(T.fr,{"nav.voy":"Voyage","dest.h":"Choisissez ma prochaine escale","dest.sub":"Stage de 3 mois · mai – juillet 2027","dest.pick":"Touchez une ville sur la carte ou dans la liste : un bateau part de Rabat.","dest.dist":"Distance depuis Rabat","dest.sail":"À la voile, 6 nœuds","dest.days":"jours","dest.time":"Heure locale","dest.cta":"Me proposer un stage ici","dest.world":"Partout ailleurs","dest.worldtxt":"Finance, conseil ou commerce international : je suis prêt à partir là où se trouve le bon stage.","dest.auto":"Visite automatique","marq":"Finance · Conseil · Commerce international · Mai – juillet 2027 · Partout dans le monde · ","voy.h":"Le voyage jusqu'ici","voy.lead":"Faites défiler : la carte suit chaque escale.","lc.py":"Python","lc.pyv":"Intermédiaire · DataCamp","prof.p2":"Issu d'une famille d'entrepreneurs, j'ai appris sur le terrain : sur l'eau comme moniteur de voile, dans les parcs à huîtres et les vignes de l'île de Ré, face au public pour une start-up, dans la classe d'un village marocain. En dehors des cours, je fais aussi de la création musicale. Je cherche un stage pour mettre ce que j'apprends en pratique et voir une entreprise de l'intérieur."});
 Object.assign(T.en,{"nav.voy":"Voyage","dest.h":"Pick my next port of call","dest.sub":"3-month internship · May – July 2027","dest.pick":"Tap a city on the map or in the list: a boat sets sail from Rabat.","dest.dist":"Distance from Rabat","dest.sail":"Under sail, 6 knots","dest.days":"days","dest.time":"Local time","dest.cta":"Offer me an internship here","dest.world":"Anywhere else","dest.worldtxt":"Finance, consulting or international trade: I am ready to go wherever the right internship is.","dest.auto":"Auto tour","marq":"Finance · Consulting · International trade · May – July 2027 · Anywhere in the world · ","voy.h":"The voyage so far","voy.lead":"Scroll: the map follows every port of call.","lc.py":"Python","lc.pyv":"Intermediate · DataCamp","prof.p2":"Coming from a family of entrepreneurs, I have learned in the field: on the water as a sailing instructor, on the oyster beds and in the vineyards of Île de Ré, in front of the public for a start-up, and in a village classroom in Morocco. Outside class, I also create music. I am looking for an internship to put what I learn into practice and see how a company works from the inside."});
+Object.assign(T.fr,{"prof.legend":"POINTS FORTS","ai.h":"L'IA au quotidien","nav.log":"Expériences","log.h":"Expériences","log.c":"","log.c2":"LIEU","log.c3":"POSTE","edu.h":"Formation","edu.c":"","sk.h":"Compétences","sk.c":"","voy.h":"Mon parcours","nav.voy":"Parcours","c.h1":"Restons","c.h2":"en contact.","dest.h":"Explorer les destinations","dest.world":"Partout dans le monde","dest.worldtxt":"Finance, conseil ou commerce international : je suis prêt à partir là où se trouve le bon stage."});
+Object.assign(T.en,{"prof.legend":"KEY STRENGTHS","ai.h":"AI in my daily work","nav.log":"Experience","log.h":"Experience","log.c":"","log.c2":"PLACE","log.c3":"ROLE","edu.h":"Education","edu.c":"","sk.h":"Skills","sk.c":"","voy.h":"My journey","nav.voy":"Journey","c.h1":"Let's","c.h2":"talk.","dest.h":"Explore destinations","dest.world":"Anywhere in the world","dest.worldtxt":"Finance, consulting or international trade: I am ready to go wherever the right internship is."});
 ENG.push({date:{fr:"En parallèle",en:"Alongside"},pos:"",role:{fr:"Création musicale",en:"Music creation"},org:{fr:"Projet personnel",en:"Personal project"},pts:{fr:["Je compose et produis ma propre musique, de l'idée au morceau fini."],en:["I compose and produce my own music, from the first idea to the finished track."]}});
 TOOLS[2][1].push("Python");
 
@@ -589,7 +591,7 @@ const VOY=[
  {ll:[-9.73,29.7],span:10,d:{fr:"Été 2025",en:"Summer 2025"},h:{fr:"Tiznit, Maroc",en:"Tiznit, Morocco"},p:{fr:"Enseigner le français dans un village du sud marocain, un projet monté de ma propre initiative.",en:"Teaching French in a village in southern Morocco, a project I set up on my own initiative."}},
  {ll:[-6.84,34.02],span:7,d:{fr:"2025 – aujourd'hui",en:"2025 – present"},h:{fr:"Rabat, ESSEC",en:"Rabat, ESSEC"},p:{fr:"Le BBA de l'ESSEC sur le campus de Rabat : marketing, finance, stratégie, économie. Dont un projet pour Mixa (L'Oréal) sur le marché marocain.",en:"The ESSEC BBA on the Rabat campus: marketing, finance, strategy, economics. Including a project for Mixa (L'Oréal) in the Moroccan market."}},
  {ll:[-1.42,46.2],span:5,d:{fr:"Été 2026",en:"Summer 2026"},h:{fr:"Île de Ré",en:"Île de Ré"},p:{fr:"Moniteur de voile responsable de jusqu'à 5 catamarans, un stage dans une exploitation ostréicole et du travail dans les vignes.",en:"Sailing instructor in charge of up to 5 catamarans, an internship on an oyster farm and work in the vineyards."}},
- {ll:[-20,30],span:150,d:{fr:"Mai – juillet 2027",en:"May – July 2027"},h:{fr:"Prochaine escale : votre équipe",en:"Next port of call: your team"},p:{fr:"Un stage de 3 mois en finance, conseil ou commerce international, partout dans le monde.",en:"A 3-month internship in finance, consulting or international trade, anywhere in the world."},last:1}
+ {ll:[-20,30],span:150,d:{fr:"Mai – juillet 2027",en:"May – July 2027"},h:{fr:"Et ensuite ?",en:"What's next?"},p:{fr:"Un stage de 3 mois en finance, conseil ou commerce international, partout dans le monde.",en:"A 3-month internship in finance, consulting or international trade, anywhere in the world."},last:1}
 ];
 const LANES=[
  [[4,52],[2,51.2],[-1.5,50.1],[-5.6,48.7],[-9.6,44],[-9.9,38.6],[-8.6,36.4],[-5.6,35.95]],
@@ -639,8 +641,9 @@ function track(lls,dense){let pts=[];for(let i=0;i<lls.length-1;i++){const seg=g
  return {u,L,len:L[L.length-1]}}
 function at(tr,s){s=Math.max(0,Math.min(tr.len,s));let lo=0,hi=tr.L.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(tr.L[m]<s)lo=m;else hi=m}const a=tr.u[lo],b=tr.u[hi],f=(s-tr.L[lo])/((tr.L[hi]-tr.L[lo])||1);return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}
 
-let LAND=null,LANDOK=false;
-function buildLand(rings){const p=new Path2D();for(const r of rings){let px=null,first=true;for(const [lo,la] of r){let x=mx(lo);if(px!=null){while(x-px>.5)x-=1;while(px-x>.5)x+=1}const y=my(la);if(first){p.moveTo(x*U,y*U);first=false}else p.lineTo(x*U,y*U);px=x}p.closePath()}return p}
+let LAND=null,LANDHI=null,LANDOK=false,LANDV=0;
+function buildLand(rings){const p=new Path2D();for(const r of rings){if(Math.min(...r.map(q=>q[1]))<-60)continue;let px=null;const pts=[];for(const [lo,la] of r){let x=mx(lo);if(px!=null){while(x-px>.5)x-=1;while(px-x>.5)x+=1}pts.push([x,my(la)]);px=x}
+ let mean=0;for(const q of pts)mean+=q[0];const sh=Math.floor(mean/pts.length);pts.forEach((q,i)=>{const X=(q[0]-sh)*U,Y=q[1]*U;i?p.lineTo(X,Y):p.moveTo(X,Y)});p.closePath()}return p}
 function decode(t){const [sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate;
  const arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return [x*sx+tx,y*sy+ty]})});
  const arc=i=>i<0?arcs[~i].slice().reverse():arcs[i];
@@ -649,13 +652,13 @@ function decode(t){const [sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate
  gs.forEach(g=>{if(g.type==="Polygon")g.arcs.forEach(r=>rings.push(ring(r)));else if(g.type==="MultiPolygon")g.arcs.forEach(pl=>pl.forEach(r=>rings.push(ring(r))))});
  return rings}
 async function loadLand(){
- LAND=buildLand(FALLBACK);maps.forEach(m=>m.landChanged());
- for(const url of ["https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json","https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json"]){
-  try{const r=await fetch(url);if(!r.ok)throw 0;const t=await r.json();LAND=buildLand(decode(t));LANDOK=true;maps.forEach(m=>m.landChanged());return}catch(e){}
- }
+ LAND=LANDHI=buildLand(FALLBACK);LANDV++;maps.forEach(m=>m.landChanged());
+ const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return buildLand(decode(await r.json()))};
+ try{LAND=LANDHI=await get("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json");LANDOK=true;LANDV++;maps.forEach(m=>m.landChanged())}catch(e){}
+ try{LANDHI=await get("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json");LANDV++;maps.forEach(m=>m.draw(performance.now()))}catch(e){}
 }
 const probe=document.createElement("canvas").getContext("2d");
-const onLand=(x,y)=>LAND?probe.isPointInPath(LAND,(x-Math.floor(x))*U,y*U,"evenodd")||probe.isPointInPath(LAND,(x-Math.floor(x)+1)*U,y*U,"evenodd"):false;
+const onLand=(x,y)=>{if(!LAND)return false;const f=x-Math.floor(x);return [-1,0,1].some(k=>probe.isPointInPath(LAND,(f+k)*U,y*U,"evenodd"))};
 
 /* ---------- boats ---------- */
 function drawBoat(g,x,y,ang,s,col,t,seed){
@@ -672,8 +675,8 @@ class SeaMap{
   const ro=new ResizeObserver(()=>this.resize());ro.observe(canvas);this.resize();
   new IntersectionObserver(es=>{this.on=es[0].isIntersecting;if(this.on)this.loop()}).observe(canvas);
   this.loop=this.loop.bind(this);this.loop()}
- resize(){const d=Math.min(2,devicePixelRatio||1);this.d=d;this.w=this.c.clientWidth;this.h=this.c.clientHeight;this.c.width=Math.round(this.w*d);this.c.height=Math.round(this.h*d);if(this.o.onResize)this.o.onResize(this);this.draw(performance.now())}
- landChanged(){this.waves=[];let n=0,seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;while(this.waves.length<520&&n<3000){n++;const x=rnd(),y=.12+rnd()*.62;if(!onLand(x,y))this.waves.push([x,y,rnd()*6.28])}this.draw(performance.now())}
+ resize(){const d=Math.min(1.5,devicePixelRatio||1);this.d=d;this.key=null;this.w=this.c.clientWidth;this.h=this.c.clientHeight;this.c.width=Math.round(this.w*d);this.c.height=Math.round(this.h*d);if(this.o.onResize)this.o.onResize(this);this.draw(performance.now())}
+ landChanged(){this.key=null;this.waves=[];let n=0,seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;while(this.waves.length<520&&n<3000){n++;const x=rnd(),y=.12+rnd()*.62;if(!onLand(x,y))this.waves.push([x,y,rnd()*6.28])}this.draw(performance.now())}
  sx(x){let dx=x-this.cam.x;dx-=Math.round(dx);return this.w/2+dx*this.cam.z}
  sy(y){return this.h/2+(y-this.cam.y)*this.cam.z}
  off(x){return Math.round(this.cam.x-x)}
@@ -690,22 +693,23 @@ class SeaMap{
   if(this.o.step)this.o.step(this,now)}
  poly(tr,upto){const g=this.g,k=this.off(tr.u[0][0]);g.beginPath();let first=true;for(let i=0;i<tr.u.length;i++){if(upto!=null&&tr.L[i]>upto){const p=at(tr,upto);g.lineTo(this.sx0(p[0]+k),this.sy(p[1]));break}const [x,y]=tr.u[i];const X=this.sx0(x+k),Y=this.sy(y);first?g.moveTo(X,Y):g.lineTo(X,Y);first=false}}
  sx0(x){return this.w/2+(x-this.cam.x)*this.cam.z}
- draw(now){const g=this.g,w=this.w,h=this.h,d=this.d,cam=this.cam,t=(now-this.t0)/1000;if(!w)return;
-  g.setTransform(d,0,0,d,0,0);
+ paintBase(g){const w=this.w,h=this.h,d=this.d,cam=this.cam;g.setTransform(d,0,0,d,0,0);
   const bg=g.createRadialGradient(w*.62,h*.45,0,w*.62,h*.45,Math.max(w,h)*.8);bg.addColorStop(0,"#0d2530");bg.addColorStop(1,"#071319");g.fillStyle=bg;g.fillRect(0,0,w,h);
-  /* graticule */
   const dpp=360/cam.z;const st=[1,2,5,10,15,30].find(s=>s/dpp>70)||30;g.strokeStyle="rgba(150,195,205,.09)";g.lineWidth=1;g.beginPath();
   const lo0=ilon(cam.x-w/2/cam.z),lo1=ilon(cam.x+w/2/cam.z);for(let l=Math.ceil(lo0/st)*st;l<=lo1;l+=st){const X=this.sx0(mx(l));g.moveTo(X,0);g.lineTo(X,h)}
   const la1=ilat(Math.max(0,cam.y-h/2/cam.z)),la0=ilat(Math.min(1,cam.y+h/2/cam.z));for(let l=Math.ceil(la0/st)*st;l<=la1;l+=st){const Y=this.sy(my(l));g.moveTo(0,Y);g.lineTo(w,Y)}g.stroke();
+  const P=(cam.z>5000&&LANDHI)?LANDHI:LAND;
+  if(P){const s=cam.z/U;for(let k=-1;k<=2;k++){const ox=w/2+(k-cam.x)*cam.z;if(ox>w+cam.z*.2||ox+cam.z*1.2<0)continue;
+    g.setTransform(d*s,0,0,d*s,d*ox,d*(h/2-cam.y*cam.z));g.lineJoin="round";
+    g.strokeStyle="#143a46";g.lineWidth=7/s;g.stroke(P);g.fillStyle="#262619";g.fill(P,"evenodd");g.strokeStyle="#6a6648";g.lineWidth=1/s;g.stroke(P)}
+   g.setTransform(d,0,0,d,0,0)}}
+ draw(now){const g=this.g,w=this.w,h=this.h,d=this.d,cam=this.cam,t=(now-this.t0)/1000;if(!w)return;
+  const key=[cam.x.toFixed(7),cam.y.toFixed(7),cam.z.toFixed(2),w,h,d,LANDV].join();
+  if(key!==this.key){this.key=key;if(!this.buf)this.buf=document.createElement("canvas");const B=this.buf;if(B.width!==this.c.width||B.height!==this.c.height){B.width=this.c.width;B.height=this.c.height}this.paintBase(B.getContext("2d"))}
+  g.setTransform(1,0,0,1,0,0);g.drawImage(this.buf,0,0);g.setTransform(d,0,0,d,0,0);
   /* waves */
   g.strokeStyle="rgba(120,175,190,.22)";g.lineWidth=1;const wl=Math.max(3,Math.min(7,cam.z/600));
   for(const [x,y,ph] of this.waves){const X=this.sx(x),Y=this.sy(y);if(X<-10||X>w+10||Y<-10||Y>h+10)continue;const a=.5+.5*Math.sin(t*1.3+ph);if(a<.2)continue;g.globalAlpha=a;g.beginPath();g.moveTo(X-wl,Y);g.quadraticCurveTo(X-wl/2,Y-wl*.55,X,Y);g.quadraticCurveTo(X+wl/2,Y+wl*.55,X+wl,Y);g.stroke()}g.globalAlpha=1;
-  /* land */
-  if(LAND){const s=cam.z/U;for(let k=-1;k<=1;k++){const ox=w/2+(k-cam.x)*cam.z;if(ox>w||ox+cam.z<0)continue;
-    g.setTransform(d*s,0,0,d*s,d*ox,d*(h/2-cam.y*cam.z));
-    g.lineJoin="round";g.strokeStyle="rgba(20,58,70,.9)";g.lineWidth=14/s;g.stroke(LAND);g.strokeStyle="#16404c";g.lineWidth=6/s;g.stroke(LAND);
-    g.fillStyle="#262619";g.fill(LAND,"evenodd");g.strokeStyle="#6a6648";g.lineWidth=1/s;g.stroke(LAND)}
-   g.setTransform(d,0,0,d,0,0)}
   if(this.o.draw)this.o.draw(this,g,t,now)}
 }
 
@@ -756,12 +760,11 @@ function select(D,user){
  arcTr=track([RABAT,D.ll],true);arcS=reduce?arcTr.len:0;arcT0=performance.now()+(reduce?0:900);
  hero.flyTo(hero.fitBox([RABAT,D.ll],heroPad(hero),9000),2400);renderCard()}
 function renderCard(){const c=document.querySelector(".card"),L=T[lang];
- if(!sel){c.innerHTML=`<h2 class="cn">${esc(L["dest.world"])}</h2><p class="cc">${esc(L["dest.sub"])}</p><p class="ct">${esc(L["dest.worldtxt"])}</p><p class="ch">${esc(L["dest.pick"])}</p><a class="btn p" href="mailto:yanissarkis@gmail.com">${esc(L["c.write"])}</a>`;return}
+ if(!sel){c.innerHTML=`<h2 class="cn">${esc(L["dest.world"])}</h2><p class="cc">${esc(L["dest.sub"])}</p><p class="ct">${esc(L["dest.worldtxt"])}</p><p class="ch">${esc(L["dest.pick"])}</p>`;return}
  const D=sel,K=km(RABAT,D.ll),nm=K/1.852,days=nm/6/24,fmt=n=>Math.round(n).toLocaleString(lang==="fr"?"fr-FR":"en-GB");
  const subj=encodeURIComponent((lang==="fr"?"Stage mai – juillet 2027 · ":"Internship May – July 2027 · ")+D.n[lang]);
  c.innerHTML=`<h2 class="cn">${esc(D.n[lang])}</h2><p class="cc">${esc(D.c[lang])} · ${esc(L["dest.sub"])}</p><p class="ct">${esc(D.t[lang])}</p>
- <dl class="cs"><div><dt>${esc(L["dest.dist"])}</dt><dd id="dk">${reduce?fmt(K)+" km":"0 km"}</dd><dd class="sm">${fmt(nm)} NM</dd></div><div><dt>${esc(L["dest.sail"])}</dt><dd>${days<1?"< 1":Math.round(days)} ${esc(L["dest.days"])}</dd></div><div><dt>${esc(L["dest.time"])}</dt><dd id="lt">–</dd></div></dl>
- <a class="btn p" href="mailto:yanissarkis@gmail.com?subject=${subj}">${esc(L["dest.cta"])}</a>`;tick()}
+ <dl class="cs"><div><dt>${esc(L["dest.dist"])}</dt><dd id="dk">${reduce?fmt(K)+" km":"0 km"}</dd><dd class="sm">${fmt(nm)} NM</dd></div><div><dt>${esc(L["dest.sail"])}</dt><dd>${days<1?"< 1":Math.round(days)} ${esc(L["dest.days"])}</dd></div><div><dt>${esc(L["dest.time"])}</dt><dd id="lt">–</dd></div></dl>`;tick()}
 function tick(){const e=document.getElementById("lt");if(e&&sel){try{e.textContent=new Intl.DateTimeFormat(lang==="fr"?"fr-FR":"en-GB",{hour:"2-digit",minute:"2-digit",timeZone:sel.tz}).format(new Date())}catch(x){e.textContent="–"}}}
 setInterval(tick,20000);
 function startAuto(){if(reduce||userPicked)return;stopAuto();let i=0;autoTimer=setInterval(()=>{if(document.hidden)return;select(DEST[i%DEST.length]);i++},7000)}
